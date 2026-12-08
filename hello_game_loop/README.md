@@ -1,3 +1,5 @@
+> **[▶ Run in browser](https://niam0t.github.io/flutter_flame_lessons/hello_game_loop/)** · Published when this workspace has a `web/` scaffold and its build succeeds on `main`.
+
 # **Project 0: “Hello, Game Loop” (Pure Flutter)**
 
 * **Objective:** Understand how a game loop works *without* an engine.
