@@ -27,6 +27,6 @@ repos:
         entry: python tool/check_workspace_readmes.py
         language: python
         additional_dependencies: [PyYAML==6.0.2]
-        files: '(^pubspec\\.yaml$|(^|/)README\\.md$)'
+        files: '(^pubspec\.yaml$|(^|/)README\.md$)'
         pass_filenames: false
         always_run: true
