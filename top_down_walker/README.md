@@ -1,4 +1,4 @@
-> **[Open browser demo](https://niam0t.github.io/flutter_flame_lessons/top_down_walker/)** ·
+> **[Open browser demo](https://niam0t.github.io/flutter_flame_lessons/top_down_walker/)**
 
 # Project 3: Top-Down Walker
 
