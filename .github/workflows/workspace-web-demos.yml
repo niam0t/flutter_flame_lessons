@@ -139,15 +139,8 @@ jobs:
             git rm -rf . >/dev/null 2>&1 || true
           fi
 
-          mkdir -p public
-          # Preserve previously published demos for workspaces not changed in this run.
-          shopt -s dotglob
-          for item in * .[^.]*; do
-            [[ "$item" == "." || "$item" == ".." || "$item" == "public" ]] && continue
-            [[ -e "$item" ]] && mv "$item" public/ || true
-          done
-          shopt -u dotglob
-
+          # Keep all previously deployed workspace directories intact. Replace only
+          # the workspaces built by this run, so unrelated demos remain available.
           while IFS= read -r name; do
             [[ -n "$name" ]] || continue
             artifact="${{ runner.temp }}/workspace-sites/site-$name"
@@ -155,15 +148,12 @@ jobs:
               echo "::error::Missing build artifact for $name"
               exit 1
             fi
-            rm -rf "public/$name"
-            mkdir -p "public/$name"
-            cp -a "$artifact/." "public/$name/"
+            rm -rf "$name"
+            mkdir -p "$name"
+            cp -a "$artifact/." "$name/"
           done < <(printf '%s' "$MATRIX_JSON" | ruby -rjson -e 'JSON.parse(STDIN.read).fetch("include").each { |item| puts item.fetch("name") }')
 
-          touch public/.nojekyll
-          mv public/* . 2>/dev/null || true
-          mv public/.[!.]* . 2>/dev/null || true
-          rmdir public 2>/dev/null || true
+          touch .nojekyll
 
           git add -A
           if git diff --cached --quiet; then
