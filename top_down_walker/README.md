@@ -8,4 +8,6 @@
 * **Hint:** What is the relationship between the `World` and the `CameraComponent`? Why doesn't the UI zoom with the world?
 * **Resource:** Flame docs: *Camera & Viewport*.
 
+**Try it in your browser:** [Open the Top-Down Walker demo](https://niam0t.github.io/flutter_flame_lessons/top_down_walker/)
+
 ![Demo preview](assets/screen_record.gif)
