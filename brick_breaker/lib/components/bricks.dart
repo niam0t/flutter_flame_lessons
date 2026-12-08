@@ -5,7 +5,7 @@ import 'package:brick_breaker/components/ball.dart';
 import 'package:brick_breaker/configs.dart';
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Bricks({final int col = 10, final int row = 10})
     extends RectangleComponent

@@ -1,7 +1,7 @@
 import 'package:brick_breaker/brick_breaker.dart';
 import 'package:brick_breaker/configs.dart';
 import 'package:flame/components.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GameWorld()
     extends RectangleComponent

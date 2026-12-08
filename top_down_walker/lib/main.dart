@@ -1,5 +1,5 @@
 import 'package:flame/game.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:top_down_walker/components/my_camera.dart';
 import 'package:top_down_walker/my_game.dart';
 

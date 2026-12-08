@@ -6,7 +6,7 @@ import 'package:brick_breaker/configs.dart';
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/extensions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Ball() extends CircleComponent with HasGameReference<BrickBreaker> {
   this

@@ -1,7 +1,7 @@
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../brick_ball.dart';
 import 'components.dart';
@@ -62,6 +62,6 @@ class Ball({
       }
       velocity.setFrom(velocity * difficultyModifier);
     }
-    print("collision with $other");
+    debugPrint("collision with $other");
   }
 }

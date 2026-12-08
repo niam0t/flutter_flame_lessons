@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flame/components.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MyPlayer({var Vector2? velocity, super.position})
     extends RectangleComponent {
@@ -16,7 +16,6 @@ class MyPlayer({var Vector2? velocity, super.position})
   FutureOr<void> onLoad() {
     super.onLoad();
     velocity ??= .all(10);
-    // add(MoveEffect.by(velocity!, EffectController(duration: 0.5)));
   }
 
   void moveAt({PlayerMoveDirection direction = .down, double speed = 1}) {

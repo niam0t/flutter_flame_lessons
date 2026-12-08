@@ -6,7 +6,7 @@ import 'package:brick_breaker/configs.dart';
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
-import 'package:flutter/material.dart' hide PointerMoveEvent;
+import 'package:material_ui/material_ui.dart' hide PointerMoveEvent;
 
 class Puddle({final Color color = Colors.brown})
     extends PositionComponent
