@@ -1,3 +1,5 @@
+> **[▶ Run in browser](https://niam0t.github.io/flutter_flame_lessons/meteor_shower/)** · Published when this workspace has a `web/` scaffold and its build succeeds on `main`.
+
 # meteor_shower
 
 ## Project 1: “Meteor Shower” (Components & Randomness)
