@@ -9,4 +9,6 @@
 * **Hint:** What is the difference between `onCollisionStart` and `onCollision`? How do you stop the ball from passing through the paddle?
 * **Resource:** Flame docs: *Collision Detection*.
 
+**Try it in your browser:** [Open the Brick Breaker demo](https://niam0t.github.io/flutter_flame_lessons/brick_breaker/)
+
 ![Demo preview](assets/screen_record.gif)
