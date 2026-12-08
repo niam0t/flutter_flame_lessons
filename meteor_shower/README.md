@@ -11,4 +11,6 @@
 * **Hint:** How does a component know it has been added to the game? What is `removeFromParent()`?
 * **Resource:** Google Codelab: *Introduction to Flame with Flutter* (covers GameWidget, game loop, and components).
 
+**Try it in your browser:** [Open the Meteor Shower demo](https://niam0t.github.io/flutter_flame_lessons/meteor_shower/)
+
 ![Demo preview](assets/screen_record.gif)
