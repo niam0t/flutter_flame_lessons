@@ -9,6 +9,8 @@
 * **Hint:** How do you ensure movement is smooth regardless of frame rate? (Think: `dt`).
 * **Resource:** Flutter `Ticker` docs.
 
+**Try it in your browser:** [Open the Hello, Game Loop demo](https://niam0t.github.io/flutter_flame_lessons/hello_game_loop/)
+
 <!-- <video src="assets/screen_record.mp4" controls></video> -->
 
 ![Demo preview](assets/screen_record.gif)
