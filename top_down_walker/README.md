@@ -1,5 +1,8 @@
 # Project 3: Top-Down Walker
 
+[▶ **Try this project in your browser**](https://niam0t.github.io/flutter_flame_lessons/top_down_walker/)
+
+
 * **Objective:** Implement a camera that follows a player and zooms.
 * **Tasks:**
   * [x] Create a large world (e.g., a big rectangle) and a small player square.

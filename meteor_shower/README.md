@@ -1,5 +1,8 @@
 # meteor_shower
 
+[▶ **Try this project in your browser**](https://niam0t.github.io/flutter_flame_lessons/meteor_shower/)
+
+
 ## Project 1: “Meteor Shower” (Components & Randomness)
 
 * **Objective:** Learn the component tree and lifecycle.

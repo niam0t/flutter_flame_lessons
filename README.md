@@ -1,16 +1,18 @@
 # 🗺️ The Gradual Roadmap (Project by Project)
 
+> **Browser demos:** Each completed workspace has a one-click browser demo. The demos are built with Flutter WebAssembly (with a JavaScript fallback) and published automatically when its workspace changes on `main`.
+
 ## Phase 0 — Foundation (No Flame yet)
 
-* [X] [**Project 0: “Hello, Game Loop” (Pure Flutter)**](hello_game_loop/README.md)
+* [X] [**Project 0: “Hello, Game Loop” (Pure Flutter)**](hello_game_loop/README.md) · [▶ Try in browser](https://niam0t.github.io/flutter_flame_lessons/hello_game_loop/)
 
 ---
 
 ## Phase 1 — Flame Fundamentals (One Concept Per Project)
 
-* [X] [Project 1: “Meteor Shower” (Components & Randomness)](meteor_shower/README.md)
-* [X] [Project 2: “Brick Breaker” (Collision & Input)](brick_breaker/README.md)
-* [x] [Project 3: “Top-Down Walker” (Camera & Zoom)](top_down_walker/README.md)
+* [X] [Project 1: “Meteor Shower” (Components & Randomness)](meteor_shower/README.md) · [▶ Try in browser](https://niam0t.github.io/flutter_flame_lessons/meteor_shower/)
+* [X] [Project 2: “Brick Breaker” (Collision & Input)](brick_breaker/README.md) · [▶ Try in browser](https://niam0t.github.io/flutter_flame_lessons/brick_breaker/)
+* [x] [Project 3: “Top-Down Walker” (Camera & Zoom)](top_down_walker/README.md) · [▶ Try in browser](https://niam0t.github.io/flutter_flame_lessons/top_down_walker/)
 
 ---
 

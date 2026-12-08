@@ -1,5 +1,8 @@
 # **Project 0: “Hello, Game Loop” (Pure Flutter)**
 
+[▶ **Try this project in your browser**](https://niam0t.github.io/flutter_flame_lessons/hello_game_loop/)
+
+
 * **Objective:** Understand how a game loop works *without* an engine.
 * **Tasks:**
   * [x] Create a Flutter app with a `CustomPaint` widget.

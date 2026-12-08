@@ -1,5 +1,8 @@
 # **Project 2: “Brick Breaker” (Collision & Input)**
 
+[▶ **Try this project in your browser**](https://niam0t.github.io/flutter_flame_lessons/brick_breaker/)
+
+
 * **Objective:** Handle collisions and simple input.
 * **Tasks:**
   * [x] Add `HasCollisionDetection` to your game class.
