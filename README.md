@@ -1,16 +1,3 @@
-## Browser demos
-
-Each workspace has a stable GitHub Pages URL. A demo is published after its workspace has a Flutter web scaffold (`web/index.html`) and a successful build on a push to `main`.
-
-| Workspace | Try in browser |
-| --- | --- |
-| [`hello_game_loop`](hello_game_loop/README.md) | [Open demo](https://niam0t.github.io/flutter_flame_lessons/hello_game_loop/) |
-| [`meteor_shower`](meteor_shower/README.md) | [Open demo](https://niam0t.github.io/flutter_flame_lessons/meteor_shower/) |
-| [`brick_breaker`](brick_breaker/README.md) | [Open demo](https://niam0t.github.io/flutter_flame_lessons/brick_breaker/) |
-| [`top_down_walker`](top_down_walker/README.md) | [Open demo](https://niam0t.github.io/flutter_flame_lessons/top_down_walker/) |
-
-> Workspaces without a `web/` scaffold are intentionally skipped by the deployment workflow. Add the scaffold with `flutter create . --platforms web` from the workspace directory when you are ready to publish that project.
-
 # 🗺️ The Gradual Roadmap (Project by Project)
 
 ## Phase 0 — Foundation (No Flame yet)
