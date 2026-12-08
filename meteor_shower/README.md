@@ -1,3 +1,5 @@
+> **[Open browser demo](https://niam0t.github.io/flutter_flame_lessons/meteor_shower/)**
+
 # meteor_shower
 
 ## Project 1: “Meteor Shower” (Components & Randomness)
