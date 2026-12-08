@@ -1,0 +1,176 @@
+name: Build workspace web demos
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: workspace-web-demos
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    name: Detect changed web workspaces
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.detect.outputs.matrix }}
+      has_builds: ${{ steps.detect.outputs.has_builds }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed workspaces with a web scaffold
+        id: detect
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          BASE="${{ github.event.before }}"
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            BASE="$(git rev-list --max-parents=0 "$GITHUB_SHA")"
+          fi
+
+          git diff --name-only "$BASE" "$GITHUB_SHA" > "$RUNNER_TEMP/changed-files.txt"
+
+          ruby -ryaml -rjson -e '
+            workspaces = YAML.load_file("pubspec.yaml").fetch("workspace", [])
+            changed = File.readlines(ARGV.fetch(0), chomp: true)
+            root_manifest_changed = changed.include?("pubspec.yaml")
+            builds = []
+
+            workspaces.each do |workspace|
+              touched = root_manifest_changed || changed.any? do |file|
+                file == workspace || file.start_with?("#{workspace}/")
+              end
+              next unless touched
+
+              name = File.basename(workspace)
+              scaffold = File.join(workspace, "web", "index.html")
+              unless File.file?(scaffold)
+                puts "::notice::Skipping #{workspace}: no web/index.html scaffold."
+                next
+              end
+
+              builds << { name: name, path: workspace }
+            end
+
+            output = ENV.fetch("GITHUB_OUTPUT")
+            File.open(output, "a") do |file|
+              file.puts("matrix=#{JSON.generate({ include: builds })}")
+              file.puts("has_builds=#{builds.empty? ? "false" : "true"}")
+            end
+            puts "Eligible workspaces: #{builds.map { |item| item[:name] }.join(", ")}"
+          ' "$RUNNER_TEMP/changed-files.txt"
+
+  build:
+    name: Build ${{ matrix.name }} (WebAssembly)
+    needs: detect
+    if: needs.detect.outputs.has_builds == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.detect.outputs.matrix) }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Resolve workspace dependencies
+        run: flutter pub get
+
+      - name: Build ${{ matrix.name }} for WebAssembly
+        working-directory: ${{ matrix.path }}
+        run: >-
+          flutter build web
+          --release
+          --wasm
+          --base-href "/flutter_flame_lessons/${{ matrix.name }}/"
+
+      - name: Upload built demo
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ matrix.name }}
+          path: ${{ matrix.path }}/build/web/
+          if-no-files-found: error
+          retention-days: 3
+
+  deploy:
+    name: Publish changed demos to gh-pages
+    needs: [detect, build]
+    if: needs.detect.outputs.has_builds == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Download built demos
+        uses: actions/download-artifact@v4
+        with:
+          pattern: site-*
+          path: ${{ runner.temp }}/workspace-sites
+          merge-multiple: false
+
+      - name: Update gh-pages workspace directories
+        env:
+          MATRIX_JSON: ${{ needs.detect.outputs.matrix }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages
+            git checkout -B gh-pages FETCH_HEAD
+          else
+            git checkout --orphan gh-pages
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          mkdir -p public
+          # Preserve previously published demos for workspaces not changed in this run.
+          shopt -s dotglob
+          for item in * .[^.]*; do
+            [[ "$item" == "." || "$item" == ".." || "$item" == "public" ]] && continue
+            [[ -e "$item" ]] && mv "$item" public/ || true
+          done
+          shopt -u dotglob
+
+          while IFS= read -r name; do
+            [[ -n "$name" ]] || continue
+            artifact="${{ runner.temp }}/workspace-sites/site-$name"
+            if [[ ! -d "$artifact" ]]; then
+              echo "::error::Missing build artifact for $name"
+              exit 1
+            fi
+            rm -rf "public/$name"
+            mkdir -p "public/$name"
+            cp -a "$artifact/." "public/$name/"
+          done < <(printf '%s' "$MATRIX_JSON" | ruby -rjson -e 'JSON.parse(STDIN.read).fetch("include").each { |item| puts item.fetch("name") }')
+
+          touch public/.nojekyll
+          mv public/* . 2>/dev/null || true
+          mv public/.[!.]* . 2>/dev/null || true
+          rmdir public 2>/dev/null || true
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No published content changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "deploy: update changed workspace demos"
+          git push origin gh-pages
