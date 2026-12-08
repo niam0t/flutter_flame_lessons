@@ -1,5 +1,4 @@
-> **[Open browser demo](https://niam0t.github.io/flutter_flame_lessons/brick_breaker/)** · Published after this workspace has a Flutter web scaffold and its build succeeds on `main`.
-
+> **[Open browser demo](https://niam0t.github.io/flutter_flame_lessons/brick_breaker/)**
 # **Project 2: “Brick Breaker” (Collision & Input)**
 
 * **Objective:** Handle collisions and simple input.
