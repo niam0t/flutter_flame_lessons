@@ -1,4 +1,4 @@
-> **[Open browser demo](https://niam0t.github.io/flutter_flame_lessons/meteor_shower/)** · Published after this workspace has a Flutter web scaffold and its build succeeds on `main`.
+> **[Open browser demo](https://niam0t.github.io/flutter_flame_lessons/meteor_shower/)**
 
 # meteor_shower
 
