@@ -2,15 +2,15 @@
 
 ## Phase 0 — Foundation (No Flame yet)
 
-* [X] [**Project 0: “Hello, Game Loop” (Pure Flutter)**](hello_game_loop/README.md)
+* [X] [**Project 0: “Hello, Game Loop” (Pure Flutter)**](hello_game_loop/README.md) · [Try in browser](https://niam0t.github.io/flutter_flame_lessons/hello_game_loop/)
 
 ---
 
 ## Phase 1 — Flame Fundamentals (One Concept Per Project)
 
-* [X] [Project 1: “Meteor Shower” (Components & Randomness)](meteor_shower/README.md)
-* [X] [Project 2: “Brick Breaker” (Collision & Input)](brick_breaker/README.md)
-* [x] [Project 3: “Top-Down Walker” (Camera & Zoom)](top_down_walker/README.md)
+* [X] [Project 1: “Meteor Shower” (Components & Randomness)](meteor_shower/README.md) · [Try in browser](https://niam0t.github.io/flutter_flame_lessons/meteor_shower/)
+* [X] [Project 2: “Brick Breaker” (Collision & Input)](brick_breaker/README.md) · [Try in browser](https://niam0t.github.io/flutter_flame_lessons/brick_breaker/)
+* [x] [Project 3: “Top-Down Walker” (Camera & Zoom)](top_down_walker/README.md) · [Try in browser](https://niam0t.github.io/flutter_flame_lessons/top_down_walker/)
 
 ---
 
@@ -42,11 +42,9 @@
 
 * **Objective:** Implement projectile and instant-hit attacks.
 * **Tasks:**
-
-* [ ] **Bomb:** Spawn a bomb component that arcs (simple physics) and creates an explosion (an area collision) after a timer.
-* [ ] **Melee:** On button press, check for enemies within a short radius using `HasCollisionDetection` or a simple distance check.
-* [ ] Both attacks consume separate "bomb" and "melee" counters.
-
+  * [ ] **Bomb:** Spawn a bomb component that arcs (simple physics) and creates an explosion (an area collision) after a timer.
+  * [ ] **Melee:** On button press, check for enemies within a short radius using `HasCollisionDetection` or a simple distance check.
+  * [ ] Both attacks consume separate "bomb" and "melee" counters.
 * **Hint:** How can you use `TimerComponent` for the bomb fuse? For melee, is it easier to use a circle hitbox that is only active for a few frames?
 * **Resource:** Flame docs: *Effects & Timers*.
 
