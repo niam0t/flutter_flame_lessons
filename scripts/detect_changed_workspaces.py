@@ -3,10 +3,10 @@
 
 from __future__ import annotations
 
-import fnmatch
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 import yaml
@@ -72,13 +72,13 @@ def main() -> None:
             continue
 
         if not (directory / "web" / "index.html").is_file():
-            print(f"Skipping {relative}: no web/index.html scaffold")
+            print(f"Skipping {relative}: no web/index.html scaffold", file=sys.stderr)
             continue
 
         manifest = yaml.safe_load((directory / "pubspec.yaml").read_text(encoding="utf-8")) or {}
         name = manifest.get("name")
         if not isinstance(name, str) or not name:
-            print(f"Skipping {relative}: pubspec.yaml has no valid package name")
+            print(f"Skipping {relative}: pubspec.yaml has no valid package name", file=sys.stderr)
             continue
 
         selected.append({"name": name, "path": relative})
@@ -86,7 +86,7 @@ def main() -> None:
     matrix = json.dumps(selected, separators=(",", ":"))
     print(f"matrix={matrix}")
     print(f"has_workspaces={'true' if selected else 'false'}")
-    print(f"Selected {len(selected)} changed workspace(s) with web scaffolds")
+    print(f"Selected {len(selected)} changed workspace(s) with web scaffolds", file=sys.stderr)
 
 
 if __name__ == "__main__":
