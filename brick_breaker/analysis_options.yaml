@@ -5,6 +5,7 @@ analyzer:
     - build/**
     - linux/**
     - android/**
+    - web/**
 
 formatter:
   trailing_commas: automate
