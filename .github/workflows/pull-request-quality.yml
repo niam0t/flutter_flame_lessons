@@ -101,13 +101,13 @@ jobs:
           WEB_BUILDS_RESULT: ${{ needs.web-builds.result }}
         run: |
           set -euo pipefail
-          printf 'Static quality: %s\\n' "$STATIC_QUALITY_RESULT"
-          printf 'Workspace tests: %s\\n' "$WORKSPACE_TESTS_RESULT"
-          printf 'Web builds: %s\\n' "$WEB_BUILDS_RESULT"
+          printf 'Static quality: %s\n' "$STATIC_QUALITY_RESULT"
+          printf 'Workspace tests: %s\n' "$WORKSPACE_TESTS_RESULT"
+          printf 'Web builds: %s\n' "$WEB_BUILDS_RESULT"
 
-          for result in \\
-            "$STATIC_QUALITY_RESULT" \\
-            "$WORKSPACE_TESTS_RESULT" \\
+          for result in \
+            "$STATIC_QUALITY_RESULT" \
+            "$WORKSPACE_TESTS_RESULT" \
             "$WEB_BUILDS_RESULT"; do
             if [[ "$result" != "success" ]]; then
               echo "::error::A required PR quality job did not succeed."

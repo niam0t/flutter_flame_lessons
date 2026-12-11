@@ -8,7 +8,7 @@ cd "$repo_root"
 
 workspace_rows="$(ruby -Itool/ci/web_demos -rmanifest -e '
   WebDemoManifest.discover.each do |workspace|
-    puts "#{workspace.fetch(:path)}\\t#{workspace.fetch(:name)}"
+    puts "#{workspace.fetch(:path)}\t#{workspace.fetch(:name)}"
   end
 ')"
 
@@ -17,7 +17,7 @@ if [[ -z "$workspace_rows" ]]; then
   exit 1
 fi
 
-while IFS=$'\\t' read -r workspace_path demo_name; do
+while IFS=$'\t' read -r workspace_path demo_name; do
   [[ -n "$workspace_path" ]] || continue
   echo "Building web demo: $demo_name ($workspace_path)"
   bash tool/ci/web_demos/build.sh "$workspace_path" "$demo_name" "$repository_name"
