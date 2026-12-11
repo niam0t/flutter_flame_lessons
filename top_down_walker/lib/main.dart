@@ -1,10 +1,11 @@
 import 'package:flame/game.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:top_down_walker/components/my_camera.dart';
-import 'package:top_down_walker/my_game.dart';
+
+import 'components/my_camera.dart';
+import 'my_game.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -14,7 +15,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return WidgetsApp(
       debugShowCheckedModeBanner: false,
-      home: MyGameApp(),
+      home: const MyGameApp(),
       pageRouteBuilder: <T>(settings, builder) {
         return PageRouteBuilder<T>(
           settings: settings,
@@ -55,12 +56,12 @@ class _MyGameAppState extends State<MyGameApp> {
             children: [
               IconButton.outlined(
                 onPressed: _onZoomIn,
-                icon: Icon(Icons.zoom_in, color: Colors.white),
+                icon: const Icon(Icons.zoom_in, color: Colors.white),
               ),
 
               IconButton.outlined(
                 onPressed: _onZoomOut,
-                icon: Icon(Icons.zoom_out, color: Colors.white),
+                icon: const Icon(Icons.zoom_out, color: Colors.white),
               ),
             ],
           ),

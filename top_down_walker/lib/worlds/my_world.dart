@@ -2,8 +2,9 @@ import 'dart:async';
 
 import 'package:flame/components.dart';
 import 'package:flutter/services.dart';
-import 'package:top_down_walker/components/my_player.dart';
-import 'package:top_down_walker/components/my_world_view.dart';
+
+import '../components/my_player.dart';
+import '../components/my_world_view.dart';
 
 class MyWorld() extends World with KeyboardHandler, HasGameReference {
   @override

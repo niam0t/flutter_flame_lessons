@@ -1,4 +1,5 @@
-import 'package:hello_game_loop/models/circle.dart';
+import '../models/circle.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 class MultiCirclePainter({required final List<CircleModel> circles})

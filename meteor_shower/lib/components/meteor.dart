@@ -2,7 +2,8 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flame/components.dart';
-import 'package:meteor_shower/meteor_shower.dart';
+
+import '../meteor_shower.dart';
 
 class Meteor({
   required final Vector2 velocity,

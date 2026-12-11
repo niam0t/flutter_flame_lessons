@@ -1,8 +1,10 @@
 import 'dart:math';
 
 import 'package:flutter/scheduler.dart';
-import 'package:hello_game_loop/models/circle.dart';
-import 'package:hello_game_loop/widgets/multi_circle_viewer.dart';
+
+import 'models/circle.dart';
+import 'widgets/multi_circle_viewer.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 void main() {

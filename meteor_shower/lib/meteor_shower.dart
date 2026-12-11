@@ -2,8 +2,9 @@ import 'dart:math';
 
 import 'package:dartx/dartx.dart';
 import 'package:flame/game.dart';
-import 'package:meteor_shower/components/game_area.dart';
-import 'package:meteor_shower/components/meteor.dart';
+
+import 'components/game_area.dart';
+import 'components/meteor.dart';
 
 class MeteorShower() extends FlameGame with HasCollisionDetection {
   this : super(camera: .withFixedResolution(width: 720, height: 1600));

@@ -1,4 +1,5 @@
-import 'package:brick_breaker/brick_breaker.dart';
+import 'brick_breaker.dart';
+
 import 'package:flame/game.dart';
 import 'package:material_ui/material_ui.dart';
 

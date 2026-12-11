@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:brick_breaker/components/bricks.dart';
-import 'package:brick_breaker/components/components.dart';
-import 'package:brick_breaker/configs.dart';
+import 'components/bricks.dart';
+import 'components/components.dart';
+import 'configs.dart';
+
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:flame/input.dart';
@@ -69,7 +70,7 @@ class BrickBreaker()
         align: .center,
         position: Vector2(width / 2, height / 2),
         anchor: .center,
-        boxConfig: .new(),
+        boxConfig: const .new(),
       ),
     );
   }

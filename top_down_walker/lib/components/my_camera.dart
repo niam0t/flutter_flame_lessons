@@ -2,7 +2,8 @@ import 'package:flame/camera.dart';
 import 'package:flame/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:top_down_walker/components/my_player.dart';
+
+import 'my_player.dart';
 
 class MyCamera() extends CameraComponent with KeyboardHandler {
   this

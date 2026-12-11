@@ -17,7 +17,7 @@ class Ball({
     : super(
         anchor: Anchor.center,
         paint: Paint()
-          ..color = Color(0xff1e6091)
+          ..color = const Color(0xff1e6091)
           ..style = .fill,
         children: [CircleHitbox()],
       );

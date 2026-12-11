@@ -1,5 +1,6 @@
-import 'package:hello_game_loop/models/circle.dart';
-import 'package:hello_game_loop/painters/multi_circle_painter.dart';
+import '../models/circle.dart';
+import '../painters/multi_circle_painter.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 class const MultiCircleViewer({
@@ -24,7 +25,7 @@ class _MultiCircleViewerState extends State<MultiCircleViewer> {
             right: 0,
             child: IconButton.filledTonal(
               onPressed: widget.onTapAdd,
-              icon: Icon(Icons.add),
+              icon: const Icon(Icons.add),
             ),
           ),
         ],

@@ -14,7 +14,7 @@ class Bat({
 }) extends PositionComponent with HasGameReference<BrickBall>, DragCallbacks {
   this : super(children: [RectangleHitbox()], anchor: .center);
 
-  final _paint = Paint()..color = Color(0xff1e6091);
+  final _paint = Paint()..color = const Color(0xff1e6091);
 
   @override
   void render(Canvas canvas) {

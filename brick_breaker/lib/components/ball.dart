@@ -1,8 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:brick_breaker/brick_breaker.dart';
-import 'package:brick_breaker/configs.dart';
+import '../brick_breaker.dart';
+import '../configs.dart';
+
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/extensions.dart';

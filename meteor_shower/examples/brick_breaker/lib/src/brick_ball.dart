@@ -81,7 +81,7 @@ class BrickBall()
   @override
   Color backgroundColor() {
     super.backgroundColor();
-    return Color(0xfff2e8cf);
+    return const Color(0xfff2e8cf);
   }
 
   void startGame() {
@@ -106,7 +106,7 @@ class BrickBall()
     );
     world.add(
       Bat(
-        cornerRadius: Radius.circular(Config.batRadius),
+        cornerRadius: const Radius.circular(Config.batRadius),
         size: Vector2(Config.batWidth, Config.batHeight),
         position: Vector2(width / 2, height * 0.96),
       ),
