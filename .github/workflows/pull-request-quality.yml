@@ -1,0 +1,116 @@
+name: Pull request quality
+
+on:
+  pull_request:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-quality:
+    name: Static quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Resolve workspace dependencies
+        run: flutter pub get
+      - name: Install pre-commit
+        run: python -m pip install "pre-commit>=4.4.0,<5"
+      - name: Run all pre-commit checks
+        run: pre-commit run --all-files
+      - name: Test Python CI helpers
+        run: python tests/ci/pre_commit/test_check_analysis_options.py
+      - name: Validate deployment scripts
+        run: |
+          ruby -c tool/ci/web_demos/manifest.rb
+          ruby -c tool/ci/web_demos/detect.rb
+          ruby -c tool/ci/web_demos/reconcile.rb
+          bash -n tool/ci/web_demos/build.sh
+          bash -n tool/ci/web_demos/deploy.sh
+          bash -n tool/ci/quality/test_workspaces.sh
+          bash -n tool/ci/quality/build_web_demos.sh
+          ruby tests/ci/web_demos/test_manifest.rb
+
+  workspace-tests:
+    name: Workspace tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Resolve workspace dependencies
+        run: flutter pub get
+      - name: Run tests in workspace packages
+        run: bash tool/ci/quality/test_workspaces.sh
+
+  web-builds:
+    name: Build all web demos
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Resolve workspace dependencies
+        run: flutter pub get
+      - name: Build every web demo
+        env:
+          REPOSITORY_NAME: ${{ github.event.repository.name }}
+        run: bash tool/ci/quality/build_web_demos.sh "$REPOSITORY_NAME"
+
+  pr-checks:
+    name: PR checks
+    if: always()
+    needs:
+      - static-quality
+      - workspace-tests
+      - web-builds
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify all required jobs passed
+        env:
+          STATIC_QUALITY_RESULT: ${{ needs.static-quality.result }}
+          WORKSPACE_TESTS_RESULT: ${{ needs.workspace-tests.result }}
+          WEB_BUILDS_RESULT: ${{ needs.web-builds.result }}
+        run: |
+          set -euo pipefail
+          printf 'Static quality: %s\\n' "$STATIC_QUALITY_RESULT"
+          printf 'Workspace tests: %s\\n' "$WORKSPACE_TESTS_RESULT"
+          printf 'Web builds: %s\\n' "$WEB_BUILDS_RESULT"
+
+          for result in \\
+            "$STATIC_QUALITY_RESULT" \\
+            "$WORKSPACE_TESTS_RESULT" \\
+            "$WEB_BUILDS_RESULT"; do
+            if [[ "$result" != "success" ]]; then
+              echo "::error::A required PR quality job did not succeed."
+              exit 1
+            fi
+          done
