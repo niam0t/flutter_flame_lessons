@@ -87,7 +87,9 @@ jobs:
 
   pr-checks:
     name: PR checks
-    if: always()
+    # Do not turn a superseded, cancelled run into a false failed check.
+    # Still run after ordinary job failures so the aggregate gate remains required.
+    if: ${{ !cancelled() }}
     needs:
       - static-quality
       - workspace-tests
