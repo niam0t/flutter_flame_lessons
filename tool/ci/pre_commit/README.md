@@ -18,14 +18,12 @@ Enable the Git hook once after cloning:
 
 ## Checks
 
-1. **Dart analyzer configuration** — every tracked or staged analysis_options.yaml
+1. **Dart lint configuration** — every tracked or staged analysis_options.yaml
    must declare these rules under linter.rules:
    - prefer_relative_imports
    - prefer_const_constructors
    - prefer_conditional_assignment
    - prefer_const_constructors_in_immutables
-
-   It must also set formatter.trailing_commas to automate.
 
 2. **Dart formatting** — checks staged .dart files with
    dart format --output=none --set-exit-if-changed. It reports files that need

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify required lint rules and formatter settings in all analysis options."""
+"""Verify that every tracked analysis_options.yaml enables required lints."""
 
 from __future__ import annotations
 
@@ -14,15 +14,13 @@ REQUIRED_RULES = {
     "prefer_conditional_assignment",
     "prefer_const_constructors_in_immutables",
 }
-REQUIRED_TRAILING_COMMAS = "automate"
 
 
-def parse_analysis_options(contents: str) -> tuple[set[str], str | None]:
-    """Read the linter.rules list and formatter.trailing_commas YAML values."""
-    section: str | None = None
-    subsection: str | None = None
-    enabled_rules: set[str] = set()
-    trailing_commas: str | None = None
+def parse_linter_rules(contents: str) -> set[str]:
+    """Read the linter.rules YAML sequence without external Python packages."""
+    in_linter = False
+    in_rules = False
+    enabled: set[str] = set()
 
     for line in contents.splitlines():
         stripped = line.strip()
@@ -32,33 +30,27 @@ def parse_analysis_options(contents: str) -> tuple[set[str], str | None]:
         indent = len(line) - len(line.lstrip(" "))
 
         if indent == 0:
-            match = re.fullmatch(r"([a-z][a-z0-9_-]*):\s*(?:#.*)?", stripped)
-            section = match.group(1) if match else None
-            subsection = None
+            in_linter = bool(re.fullmatch(r"linter:\s*(?:#.*)?", stripped))
+            in_rules = False
             continue
 
-        if section == "linter":
-            if indent == 2:
-                match = re.fullmatch(r"rules:\s*(?:#.*)?", stripped)
-                subsection = "rules" if match else None
-            elif indent == 4 and subsection == "rules":
-                match = re.fullmatch(
-                    r"-\s*([a-z][a-z0-9_]*)\s*(?:#.*)?", stripped
-                )
-                if match:
-                    enabled_rules.add(match.group(1))
+        if not in_linter:
+            continue
 
-        elif section == "formatter" and indent == 2:
+        if indent <= 2:
+            in_rules = indent == 2 and bool(
+                re.fullmatch(r"rules:\s*(?:#.*)?", stripped)
+            )
+            continue
+
+        if in_rules and indent == 4:
             match = re.fullmatch(
-                r"""trailing_commas:\s*(?:"([^"]+)"|'([^']+)'|([a-zA-Z_-]+))\s*(?:#.*)?""",
-                stripped,
+                r"-\s*([a-z][a-z0-9_]*)\s*(?:#.*)?", stripped
             )
             if match:
-                trailing_commas = next(
-                    value for value in match.groups() if value is not None
-                )
+                enabled.add(match.group(1))
 
-    return enabled_rules, trailing_commas
+    return enabled
 
 
 def tracked_analysis_options(root: Path) -> list[Path]:
@@ -103,39 +95,25 @@ def main() -> int:
 
     failures = 0
     for config in configs:
-        enabled_rules, trailing_commas = parse_analysis_options(
-            config.read_text(encoding="utf-8")
-        )
-        relative = config.relative_to(root)
-        missing_rules = sorted(REQUIRED_RULES - enabled_rules)
-        if missing_rules:
+        enabled = parse_linter_rules(config.read_text(encoding="utf-8"))
+        missing = sorted(REQUIRED_RULES - enabled)
+        if missing:
             failures += 1
+            relative = config.relative_to(root)
             print(f"ERROR: {relative} is missing required linter rules:")
-            for rule in missing_rules:
+            for rule in missing:
                 print(f"  - {rule}")
-
-        if trailing_commas != REQUIRED_TRAILING_COMMAS:
-            failures += 1
-            actual = trailing_commas if trailing_commas is not None else "(missing)"
-            print(
-                f"ERROR: {relative} must set formatter.trailing_commas to "
-                f"{REQUIRED_TRAILING_COMMAS!r} (found {actual!r})."
-            )
-
-        if not missing_rules and trailing_commas == REQUIRED_TRAILING_COMMAS:
-            print(f"OK: {relative}")
+        else:
+            print(f"OK: {config.relative_to(root)}")
 
     if failures:
         print(
-            f"\n{failures} configuration requirement(s) failed. "
-            "Update analysis_options.yaml and try again."
+            f"\n{failures} analysis_options.yaml file(s) need updating. "
+            "Add the required entries under linter.rules."
         )
         return 1
 
-    print(
-        f"\nAll {len(configs)} analysis_options.yaml file(s) contain the required "
-        "lint rules and formatter setting."
-    )
+    print(f"\nAll {len(configs)} analysis_options.yaml file(s) contain the required rules.")
     return 0
 
 

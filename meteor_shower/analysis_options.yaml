@@ -6,9 +6,6 @@ analyzer:
     - android/**
     - linux/**
 
-formatter:
-  trailing_commas: automate
-
 linter:
   rules:
     - prefer_relative_imports
