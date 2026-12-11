@@ -4,8 +4,9 @@ analyzer:
   exclude:
     - build/**
     - linux/**
-# formatter:
-#   trailing_commas: preserve
+
+formatter:
+  trailing_commas: automate
 
 linter:
   rules:
