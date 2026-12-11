@@ -5,22 +5,15 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Build jobs only need read access. The deploy job grants write access below.
 permissions:
   contents: read
 
-# Serialize the complete detect -> build -> deploy pipeline. queue:max prevents
-# newer pushes from replacing an already-pending deployment (up to 100 queued).
-# The manifest still provides recovery if a run is cancelled or the queue fills.
 concurrency:
   group: workspace-web-demos
   queue: max
   cancel-in-progress: false
 
 jobs:
-  # ---------------------------------------------------------------------------
-  # 1. Read the last successful deployment and determine the desired state.
-  # ---------------------------------------------------------------------------
   detect:
     name: Detect web demos requiring deployment
     runs-on: ubuntu-latest
@@ -36,177 +29,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: true
-
-      - name: Read deployment state and detect affected demos
+      - name: Detect deployment plan
         id: detect
-        shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
           SOURCE_SHA: ${{ github.sha }}
           GIT_REF: ${{ github.ref }}
-        run: |
-          set -euo pipefail
+        run: ruby tool/ci/web_demos/detect.rb
 
-          if [[ "$GIT_REF" != "refs/heads/main" ]]; then
-            echo "::error::This deployment workflow must run from main (got $GIT_REF)."
-            exit 1
-          fi
-
-          manifest_file="$RUNNER_TEMP/last-deployment.json"
-          : > "$manifest_file"
-          manifest_present=false
-          previous_pages_commit=""
-
-          # No --exit-code: empty output means the branch is absent; a command
-          # failure (auth/network/etc.) remains a hard failure under set -e.
-          remote_line="$(git ls-remote --heads origin refs/heads/gh-pages)"
-          if [[ -n "$remote_line" ]]; then
-            remote_sha="${remote_line%%$'\t'*}"
-            git fetch --no-tags --depth=1 --update-shallow origin \
-              +refs/heads/gh-pages:refs/remotes/origin/gh-pages
-
-            fetched_sha="$(git rev-parse refs/remotes/origin/gh-pages)"
-            previous_pages_commit="$fetched_sha"
-            if [[ "$fetched_sha" != "$remote_sha" ]]; then
-              echo "::error::gh-pages moved while its deployment state was being fetched. Retry this run."
-              exit 1
-            fi
-
-            if git cat-file -e "$fetched_sha:.workspace-demos.json" 2>/dev/null; then
-              git show "$fetched_sha:.workspace-demos.json" > "$manifest_file"
-              manifest_present=true
-            fi
-          fi
-
-          if [[ "$manifest_present" != true ]]; then
-            echo "No deployment manifest found; this is a bootstrap deployment."
-          fi
-          export MANIFEST_PRESENT="$manifest_present"
-          export PREVIOUS_PAGES_COMMIT="$previous_pages_commit"
-
-          ruby -ryaml -rjson - "$manifest_file" <<'RUBY'
-          manifest_path = ARGV.fetch(0)
-          source_sha = ENV.fetch("SOURCE_SHA")
-          event_name = ENV.fetch("EVENT_NAME")
-
-          def valid_demo_names!(names)
-            unless names.is_a?(Array) && names.all? { |name|
-              name.is_a?(String) && !name.empty? && name != "." && name != ".." &&
-                File.basename(name) == name && !name.include?("\\") && !name.match?(/[\x00-\x1f\x7f]/)
-            }
-              abort("Invalid demo names in deployment manifest/workspace list")
-            end
-            abort("Duplicate demo names in deployment manifest/workspace list") if names.uniq.length != names.length
-            names
-          end
-
-          manifest_present = ENV.fetch("MANIFEST_PRESENT", "false") == "true"
-          previous_pages_commit = ENV.fetch("PREVIOUS_PAGES_COMMIT", "")
-          last_source_sha = nil
-          previous_demos = []
-
-          if manifest_present
-            manifest = JSON.parse(File.read(manifest_path))
-            abort("Unsupported deployment manifest schema") unless manifest["schema_version"] == 1
-            last_source_sha = manifest["source_sha"]
-            unless last_source_sha.is_a?(String) && last_source_sha.match?(/\A(?:[0-9a-f]{40}|[0-9a-f]{64})\z/)
-              abort("Deployment manifest has an invalid source_sha")
-            end
-            previous_demos = valid_demo_names!(manifest["demos"])
-          end
-
-          root = YAML.safe_load_file("pubspec.yaml", aliases: false) || {}
-          patterns = root.fetch("workspace", [])
-          abort("Root pubspec.yaml workspace must be an array of path patterns") unless patterns.is_a?(Array) && patterns.all? { |p| p.is_a?(String) }
-
-          # Dir.glob handles both literal paths and wildcard patterns. Requiring
-          # pubspec.yaml mirrors Pub's workspace-member discovery behavior.
-          workspaces = patterns.flat_map do |pattern|
-            Dir.glob(pattern).select do |path|
-              File.directory?(path) && File.file?(File.join(path, "pubspec.yaml"))
-            end
-          end.uniq.sort
-
-          eligible = workspaces.select do |workspace|
-            File.file?(File.join(workspace, "web", "index.html"))
-          end
-
-          current_names = eligible.map { |workspace| File.basename(workspace) }.sort
-          valid_demo_names!(current_names)
-
-          collisions = eligible.group_by { |workspace| File.basename(workspace) }
-                                .select { |_name, paths| paths.length > 1 }
-          unless collisions.empty?
-            details = collisions.map { |name, paths| "#{name}: #{paths.join(', ')}" }.join("; ")
-            abort("Workspace basename collision(s): #{details}. Published demo directory names must be unique.")
-          end
-
-          force_all = event_name == "workflow_dispatch" || !manifest_present
-          base_sha = nil
-
-          if !force_all
-            commit_exists = system("git", "cat-file", "-e", "#{last_source_sha}^{commit}", out: File::NULL, err: File::NULL)
-            is_ancestor = commit_exists && system("git", "merge-base", "--is-ancestor", last_source_sha, source_sha, out: File::NULL, err: File::NULL)
-            if is_ancestor
-              base_sha = last_source_sha
-            else
-              force_all = true
-              puts "::notice::Previous deployment SHA is unavailable or not an ancestor; rebuilding all web demos."
-            end
-          end
-
-          changed = []
-          unless force_all
-            raw_diff = IO.popen(["git", "diff", "--no-renames", "--name-only", "-z", base_sha, source_sha], "rb", &:read)
-            abort("git diff failed while comparing the last deployed source SHA") unless $?.success?
-            changed = raw_diff.split("\0").reject(&:empty?)
-          end
-
-          root_resolution_changed = changed.any? { |path| ["pubspec.yaml", "pubspec.lock"].include?(path) }
-
-          # Rebuild all web demos when any workspace package changes. This is
-          # intentionally conservative and also covers shared/path dependencies,
-          # new glob-matched packages, and deleted glob-matched packages.
-          workspace_area_changed = patterns.any? do |pattern|
-            prefix = pattern.split(/[?*\[{]/, 2).first.to_s.sub(%r{/+\z}, "")
-            prefix = "." if prefix.empty?
-            changed.any? do |path|
-              prefix == "." || path == prefix || path.start_with?("#{prefix}/")
-            end
-          end
-
-          builds = if force_all || root_resolution_changed || workspace_area_changed
-            eligible.map { |workspace| { name: File.basename(workspace), path: workspace } }
-          else
-            []
-          end
-
-          has_builds = !builds.empty?
-          # A removal-only change must still deploy so stale published directories
-          # can be removed. On a manifest-less bootstrap, do not prune unknown files.
-          should_deploy = has_builds || (manifest_present && previous_demos.sort != current_names)
-
-          output = ENV.fetch("GITHUB_OUTPUT")
-          File.open(output, "a") do |file|
-            file.puts("matrix=#{JSON.generate({ include: builds })}")
-            file.puts("has_builds=#{has_builds}")
-            file.puts("should_deploy=#{should_deploy}")
-            file.puts("current_demos=#{JSON.generate(current_names)}")
-            file.puts("source_sha=#{source_sha}")
-            file.puts("previous_pages_commit=#{previous_pages_commit}")
-          end
-
-          puts "Previous deployment SHA: #{last_source_sha || '(none)'}"
-          puts "Diff base SHA: #{base_sha || '(full rebuild)'}"
-          puts "Current web demos: #{current_names.join(', ')}"
-          puts "Demos selected for build: #{builds.map { |item| item[:name] }.join(', ')}"
-          puts "Deployment required: #{should_deploy}"
-          RUBY
-
-  # ---------------------------------------------------------------------------
-  # 2. Build the selected demos in parallel.
-  # ---------------------------------------------------------------------------
   build:
     name: Build ${{ matrix.name }} (WebAssembly)
     needs: detect
@@ -218,24 +48,15 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
-
       - name: Resolve workspace dependencies
         run: flutter pub get
-
-      - name: Build ${{ matrix.name }} for WebAssembly
-        working-directory: ${{ matrix.path }}
-        run: >-
-          flutter build web
-          --release
-          --wasm
-          --base-href "/${{ github.event.repository.name }}/${{ matrix.name }}/"
-
+      - name: Build demo
+        run: bash tool/ci/web_demos/build.sh "${{ matrix.path }}" "${{ matrix.name }}" "${{ github.event.repository.name }}"
       - name: Upload built demo
         uses: actions/upload-artifact@v4
         with:
@@ -244,12 +65,8 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # ---------------------------------------------------------------------------
-  # 3. Reconcile the old deployment with the current workspace inventory and
-  #    publish one fresh root commit.
-  # ---------------------------------------------------------------------------
   deploy:
-    name: Reconcile and publish gh-pages (single-commit orphan)
+    name: Reconcile and publish gh-pages
     needs: [detect, build]
     if: >-
       ${{
@@ -267,7 +84,6 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: true
-
       - name: Download built demos
         if: needs.detect.outputs.has_builds == 'true'
         uses: actions/download-artifact@v4
@@ -275,151 +91,10 @@ jobs:
           pattern: site-*
           path: ${{ runner.temp }}/workspace-sites
           merge-multiple: false
-
-      - name: Reconcile publish tree and replace gh-pages
+      - name: Reconcile and publish
         env:
           MATRIX_JSON: ${{ needs.detect.outputs.matrix }}
           CURRENT_DEMOS_JSON: ${{ needs.detect.outputs.current_demos }}
           SOURCE_SHA: ${{ needs.detect.outputs.source_sha }}
           EXPECTED_PREVIOUS_PAGES_COMMIT: ${{ needs.detect.outputs.previous_pages_commit }}
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          publish="$RUNNER_TEMP/publish"
-          artifacts="$RUNNER_TEMP/workspace-sites"
-          rebuild_names="$RUNNER_TEMP/rebuild-names.txt"
-          mkdir -p "$publish"
-          : > "$rebuild_names"
-
-          ruby -rjson -e '
-            JSON.parse(ENV.fetch("MATRIX_JSON")).fetch("include").each do |item|
-              puts item.fetch("name")
-            end
-          ' > "$rebuild_names"
-
-          # Retrieve the latest branch tip. An ls-remote failure aborts; only an
-          # empty successful response means that gh-pages does not exist.
-          remote_line="$(git ls-remote --heads origin refs/heads/gh-pages)"
-          previous_commit=""
-          previous_tree=""
-          old_manifest_present=false
-
-          if [[ -n "$remote_line" ]]; then
-            remote_sha="${remote_line%%$'\t'*}"
-            git fetch --no-tags --depth=1 --update-shallow origin \
-              +refs/heads/gh-pages:refs/remotes/origin/gh-pages
-
-            previous_commit="$(git rev-parse refs/remotes/origin/gh-pages)"
-            if [[ "$previous_commit" != "$remote_sha" ]]; then
-              echo "::error::gh-pages moved while being fetched. Refusing to publish from an inconsistent snapshot."
-              exit 1
-            fi
-
-            if [[ "$previous_commit" != "$EXPECTED_PREVIOUS_PAGES_COMMIT" ]]; then
-              echo "::error::gh-pages changed after detection. Refusing to publish a stale workspace diff; rerun the workflow."
-              exit 1
-            fi
-
-            previous_tree="$(git rev-parse "${previous_commit}^{tree}")"
-            git archive "$previous_commit" | tar -x -C "$publish"
-
-            if [[ -f "$publish/.workspace-demos.json" ]]; then
-              old_manifest_present=true
-            fi
-          else
-            if [[ -n "$EXPECTED_PREVIOUS_PAGES_COMMIT" ]]; then
-              echo "::error::gh-pages disappeared after detection. Refusing to publish."
-              exit 1
-            fi
-          fi
-
-          # Validate the old manifest before using its demo names for deletion.
-          if [[ "$old_manifest_present" == true ]]; then
-            ruby -rjson -e '
-              manifest = JSON.parse(File.read(ARGV.fetch(0)))
-              abort("Unsupported deployment manifest schema") unless manifest["schema_version"] == 1
-              demos = manifest["demos"]
-              abort("Invalid demos list in deployment manifest") unless demos.is_a?(Array)
-              valid = demos.all? do |name|
-                name.is_a?(String) && !name.empty? && name != "." && name != ".." &&
-                  File.basename(name) == name && !name.include?("\\")
-              end
-              abort("Unsafe demo name in deployment manifest") unless valid
-              abort("Duplicate demo names in deployment manifest") unless demos.uniq.length == demos.length
-            ' "$publish/.workspace-demos.json"
-
-            # Only delete directories explicitly owned by the previous manifest.
-            # A legacy gh-pages tree without a manifest is deliberately not pruned.
-            ruby -rjson -rfileutils -e '
-              previous = JSON.parse(File.read(ARGV.fetch(0))).fetch("demos")
-              current = JSON.parse(ENV.fetch("CURRENT_DEMOS_JSON"))
-              (previous - current).each do |name|
-                FileUtils.rm_rf(File.join(ARGV.fetch(1), name))
-                puts "Removed obsolete demo: #{name}"
-              end
-            ' "$publish/.workspace-demos.json" "$publish"
-          else
-            echo "No prior deployment manifest; preserving all existing paths during bootstrap."
-          fi
-
-          # Overlay the demos built by this run. Existing unchanged demos remain.
-          while IFS= read -r name; do
-            [[ -n "$name" ]] || continue
-            src="$artifacts/site-$name"
-            if [[ ! -d "$src" ]]; then
-              echo "::error::Missing build artifact for $name"
-              exit 1
-            fi
-            rm -rf "$publish/$name"
-            mkdir -p "$publish/$name"
-            cp -a "$src/." "$publish/$name/"
-            echo "Staged $name"
-          done < "$rebuild_names"
-
-          # Write deployment support files first. The manifest is intentionally
-          # the final content mutation before the tree is committed.
-          touch "$publish/.nojekyll"
-          PUBLISH_DIR="$publish" \
-          CURRENT_DEMOS_JSON="$CURRENT_DEMOS_JSON" \
-          SOURCE_SHA="$SOURCE_SHA" \
-          ruby -rjson -e '
-            demos = JSON.parse(ENV.fetch("CURRENT_DEMOS_JSON"))
-            manifest = {
-              schema_version: 1,
-              source_sha: ENV.fetch("SOURCE_SHA"),
-              demos: demos.sort
-            }
-            File.write(File.join(ENV.fetch("PUBLISH_DIR"), ".workspace-demos.json"),
-                       JSON.pretty_generate(manifest) + "\n")
-          '
-
-          # Start a new root commit. Keep the restored tree outside the worktree
-          # until after git clean, so generated metadata cannot be deleted.
-          git checkout --orphan gh-pages-new
-          git rm -rf . >/dev/null 2>&1 || true
-          git clean -fdx
-          cp -a "$publish/." .
-          git add -A
-
-          new_tree="$(git write-tree)"
-          if [[ -n "$previous_tree" && "$new_tree" == "$previous_tree" ]]; then
-            echo "Published tree is unchanged; skipping commit and push."
-            exit 0
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "deploy: reconcile workspace demos @ ${SOURCE_SHA:0:7}"
-
-          # The explicit expected SHA protects against a concurrent external
-          # publisher/manual update. Empty expectation means the ref must not exist.
-          if [[ -n "$previous_commit" ]]; then
-            git push \
-              --force-with-lease="refs/heads/gh-pages:${previous_commit}" \
-              origin HEAD:refs/heads/gh-pages
-          else
-            git push \
-              --force-with-lease="refs/heads/gh-pages:" \
-              origin HEAD:refs/heads/gh-pages
-          fi
+        run: bash tool/ci/web_demos/deploy.sh
