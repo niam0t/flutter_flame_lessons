@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "source_sha": "0026f556eac3c42e5bb6cc3828a8a9aa52f9b4dd",
+  "demos": [
+    "brick_breaker",
+    "hello_game_loop",
+    "meteor_shower",
+    "top_down_walker"
+  ]
+}
