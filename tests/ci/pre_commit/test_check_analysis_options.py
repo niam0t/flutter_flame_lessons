@@ -17,8 +17,8 @@ CHECKER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CHECKER)
 
 
-class ParseLinterRulesTests(unittest.TestCase):
-    def test_reads_rules_under_linter_section(self) -> None:
+class ParseAnalysisOptionsTests(unittest.TestCase):
+    def test_reads_linter_rules_and_formatter_setting(self) -> None:
         contents = """
 include: package:flutter_lints/flutter.yaml
 
@@ -30,32 +30,55 @@ linter:
   rules:
     - prefer_relative_imports
     - prefer_const_constructors
+
+formatter:
+  trailing_commas: automate
 """
+        rules, trailing_commas = CHECKER.parse_analysis_options(contents)
         self.assertEqual(
-            CHECKER.parse_linter_rules(contents),
+            rules,
             {"prefer_relative_imports", "prefer_const_constructors"},
         )
+        self.assertEqual(trailing_commas, "automate")
 
-    def test_ignores_commented_out_rules(self) -> None:
+    def test_ignores_commented_out_rules_and_formatter(self) -> None:
         contents = """
 linter:
   rules:
     # - prefer_relative_imports
     - prefer_const_constructors
-"""
-        self.assertEqual(
-            CHECKER.parse_linter_rules(contents),
-            {"prefer_const_constructors"},
-        )
 
-    def test_does_not_accept_rules_outside_linter_section(self) -> None:
+# formatter:
+#   trailing_commas: preserve
+"""
+        rules, trailing_commas = CHECKER.parse_analysis_options(contents)
+        self.assertEqual(rules, {"prefer_const_constructors"})
+        self.assertIsNone(trailing_commas)
+
+    def test_does_not_accept_rules_or_formatter_outside_sections(self) -> None:
         contents = """
 rules:
   - prefer_relative_imports
+trailing_commas: automate
 analyzer:
   exclude: []
 """
-        self.assertEqual(CHECKER.parse_linter_rules(contents), set())
+        rules, trailing_commas = CHECKER.parse_analysis_options(contents)
+        self.assertEqual(rules, set())
+        self.assertIsNone(trailing_commas)
+
+    def test_reads_quoted_formatter_setting(self) -> None:
+        rules, trailing_commas = CHECKER.parse_analysis_options(
+            'formatter:\n  trailing_commas: "automate"\n'
+        )
+        self.assertEqual(rules, set())
+        self.assertEqual(trailing_commas, "automate")
+
+    def test_detects_wrong_formatter_setting(self) -> None:
+        _, trailing_commas = CHECKER.parse_analysis_options(
+            "formatter:\n  trailing_commas: preserve\n"
+        )
+        self.assertEqual(trailing_commas, "preserve")
 
 
 if __name__ == "__main__":
