@@ -4,9 +4,9 @@ This repository uses the pre-commit framework to run three local quality gates.
 
 ## Requirements
 
+- pre-commit 4.4.0 or newer.
 - Flutter SDK installed and available on PATH (so dart is available).
 - Project dependencies resolved from the repository root with flutter pub get.
-- The pre-commit CLI installed.
 
 On Linux, one installation option is:
 
