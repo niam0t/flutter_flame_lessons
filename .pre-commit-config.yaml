@@ -1,0 +1,22 @@
+repos:
+  - repo: local
+    hooks:
+      - id: dart-analysis-options
+        name: Check required Dart linter rules
+        entry: python3 tool/ci/pre_commit/check_analysis_options.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: dart-format
+        name: Check Dart formatting
+        entry: dart format --output=none --set-exit-if-changed
+        language: system
+        files: \.dart$
+
+      - id: dart-analyze
+        name: Analyze Dart workspace
+        entry: dart analyze --fatal-infos
+        language: system
+        pass_filenames: false
+        always_run: true
