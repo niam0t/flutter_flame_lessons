@@ -9,3 +9,6 @@ analyzer:
 linter:
   rules:
     - prefer_relative_imports
+    - prefer_const_constructors
+    - prefer_conditional_assignment
+    - prefer_const_constructors_in_immutables
