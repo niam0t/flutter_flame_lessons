@@ -1,3 +1,5 @@
+> **[Open browser demo](https://niam0t.github.io/flutter_flame_lessons/top_down_walker/)**
+
 # Project 3: Top-Down Walker
 
 * **Objective:** Implement a camera that follows a player and zooms.

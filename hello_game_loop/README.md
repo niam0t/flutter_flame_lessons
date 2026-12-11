@@ -1,3 +1,4 @@
+> **[Open browser demo](https://niam0t.github.io/flutter_flame_lessons/hello_game_loop/)**
 # **Project 0: “Hello, Game Loop” (Pure Flutter)**
 
 * **Objective:** Understand how a game loop works *without* an engine.
