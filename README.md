@@ -46,12 +46,16 @@ Learn 2D game development by building small Flutter + Flame projects in order. T
 
 Mathematics is learned alongside each project, not in a separate project-by-project checklist. Every project's task list contains the relevant mathematics concept checklists and associated problem checklists; each task's worked solution is placed beside its problems. Use the [shared mathematics foundations](docs/MATHEMATICS.md) only for common references and conventions.
 
-## Project README lifecycle
+## Starting and completing a project
 
-An unfinished project's detailed roadmap lives in its individual `docs/project-N.md` file and is linked above. When the project is implemented and verified:
+Each unfinished project has one starter roadmap at `docs/project-<n>.md` on `main`. Keep it there until work on that project begins.
 
-1. Move the complete project-specific roadmap into that project's folder as `README.md`.
-2. Update this roadmap's project link to point to the project-folder README and mark the implementation complete.
-3. Remove the old `docs/project-N.md` roadmap so there is only one canonical project guide.
+When starting a project:
 
-Completed projects keep their detailed README beside their source code. Implementation status and mathematics readiness use separate checkboxes within the relevant task lists.
+1. Create a dedicated branch from the current `main` and scaffold the new Flutter project in its own project directory.
+2. Move `docs/project-<n>.md` into that project directory and rename it to `README.md`. The project README becomes the canonical roadmap and development guide for that branch.
+3. Fix every relative reference affected by the move: project assets, source paths, shared documentation links, and the Previous / Home / Next navigation. Update the root README's project link to the new project directory in the branch, and remove the old `docs/project-<n>.md` copy.
+4. Continue implementing the project on that same branch. Commit the scaffold, roadmap move, implementation, tests, and documentation changes incrementally; keep the project-specific work together in that branch.
+5. Once the project's implementation and README exit criteria are complete and verified, open one PR from that branch into `main`.
+
+Do not open a roadmap-only PR when beginning a project, and do not merge an unfinished project. Until the completion PR is merged, `main` keeps the project's starter roadmap under `docs/`. The completion PR moves the project into its permanent directory and updates the root roadmap in the same change.
