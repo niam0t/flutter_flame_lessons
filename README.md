@@ -1,96 +1,58 @@
-# 🗺️ The Gradual Roadmap (Project by Project)
+# The Gradual Roadmap
 
-This repository teaches 2D game development through small, focused Flutter + Flame projects. Each project introduces a limited set of concepts, then later projects combine them into a LAN multiplayer shooter.
+Learn 2D game development by building small Flutter + Flame projects in order. The path starts with a manual game loop, introduces Flame, then builds toward a LAN multiplayer shooter.
 
-## How to use this roadmap
+- [Game mathematics track](docs/MATHEMATICS.md) — Khan Academy topics and project checkpoints.
+- [Math answer key](docs/MATH_ANSWER_KEY.md) — worked solutions; attempt the problems first.
+- [Technical baseline](docs/TECHNICAL_BASELINE.md) — dated package, API, and platform notes.
 
-- Complete projects in order. The original implementations for Projects 0–3 are already complete.
-- The new mathematics work is tracked separately from implementation status. Completing an old project does not automatically complete its mathematics readiness checks.
-- Before each project, study the linked Khan Academy topics, solve the project checkpoints, implement the mechanic, and compare the calculation with the game.
-- Attempt the exercises before opening the separate worked answer key.
+## Phase 0 — Foundation
 
-**Required companion:** [Game mathematics track](docs/MATHEMATICS.md) · [Worked answer key](docs/MATH_ANSWER_KEY.md)
+**Goal:** Understand how a game loop updates and draws objects before using a game engine.
 
-**Current technical assumptions:** [Technical baseline and current references](docs/TECHNICAL_BASELINE.md). Version and platform information is dated and should be re-checked before upgrades or release.
+- [x] [Project 0: Hello, Game Loop](hello_game_loop/README.md) — Move and draw objects using elapsed time; understand frame-rate-independent movement.
 
----
+## Phase 1 — Flame fundamentals
 
-## Phase 0 — Foundation (No Flame yet)
+**Goal:** Learn Flame components, lifecycle, collisions, input, cameras, and coordinate spaces through small standalone games.
 
-- [x] [Project 0: Hello, Game Loop (Pure Flutter)](hello_game_loop/README.md)
+- [x] [Project 1: Meteor Shower](meteor_shower/README.md) — Create and remove components, spawn objects randomly, and update movement.
+- [x] [Project 2: Brick Breaker](brick_breaker/README.md) — Handle player input, detect collisions, and implement simple collision responses.
+- [x] [Project 3: Top-Down Walker](top_down_walker/README.md) — Build a world, follow a player with a camera, and control zoom.
 
-Learn how frame callbacks, elapsed time, drawing, and frame-rate-independent movement work before using a game engine.
+## Phase 2 — Core game mechanics
 
----
+**Goal:** Build the movement, combat, inventory, and level systems needed by the top-down shooter.
 
-## Phase 1 — Flame Fundamentals
+- [ ] [Project 4: Twin-Stick Target Practice](project-4-twin-stick-target-practice.md) — Move and aim independently; fire projectiles and hit targets.
+- [ ] [Project 5: Weapon and Inventory Manager](project-5-weapon-and-inventory-manager.md) — Manage weapon slots, ammunition, cooldowns, reloads, and pickups.
+- [ ] [Project 6: Bomb and Melee](project-6-bomb-and-melee.md) — Implement an arcing timed bomb, area damage, and short-range attacks.
+- [ ] [Project 7: Three Maps](project-7-three-maps.md) — Load and switch between three Tiled arenas with spawn points and camera bounds.
 
-One concept per project. The implementation work is complete; the new math readiness checks are in each project README.
+## Phase 3 — Multiplayer foundations
 
-- [x] [Project 1: Meteor Shower (Components and Randomness)](meteor_shower/README.md)
-- [x] [Project 2: Brick Breaker (Collision and Input)](brick_breaker/README.md)
-- [x] [Project 3: Top-Down Walker (Camera and Zoom)](top_down_walker/README.md)
+**Goal:** Understand UDP, host-authoritative state, synchronization, and LAN host discovery before combining networking with the game.
 
----
+- [ ] [Project 8: LAN Echo](project-8-lan-echo.md) — Exchange versioned UDP datagrams between two native instances.
+- [ ] [Project 9: Two-Player Tag](project-9-two-player-tag.md) — Synchronize a small game using host-authoritative simulation and snapshot interpolation.
+- [ ] [Project 10: Hotspot Discovery](project-10-hotspot-discovery.md) — Discover available hosts on a local network and handle unavailable or restricted networks.
 
-## Phase 2 — Core Game Mechanics
+## Phase 4 — Capstone
 
-Build the primitives for the top-down shooter:
+**Goal:** Combine the previous projects into one playable LAN multiplayer shooter.
 
-- [ ] [Project 4: Twin-Stick Target Practice](docs/PHASE_2.md#project-4--twin-stick-target-practice) — independent movement, aiming, projectiles, target hits.
-- [ ] [Project 5: Weapon and Inventory Manager](docs/PHASE_2.md#project-5--weapon-and-inventory-manager) — weapon data, ammunition, cooldowns, reloads, pickups.
-- [ ] [Project 6: Bomb and Melee](docs/PHASE_2.md#project-6--bomb-and-melee) — timed projectile arc, explosion radius, temporary melee hitbox.
-- [ ] [Project 7: Three Maps](docs/PHASE_2.md#project-7--three-maps) — Tiled maps, spawn points, collision layers, camera bounds.
+- [ ] [Project 11: Mini Shooter Prototype](project-11-mini-shooter-prototype.md) — Assemble movement, combat, inventory, maps, lobby, and host-authoritative multiplayer.
 
-See [Phase 2 detailed tasks, math checks, and entry/exit criteria](docs/PHASE_2.md).
+## Mathematics
 
----
+Mathematics is part of each project, not a separate prerequisite course. Use the [Khan Academy topic map and project checkpoints](docs/MATHEMATICS.md) before or alongside each project. Solve the checkpoint problems, explain the reasoning, then verify the result in the game. The [answer key](docs/MATH_ANSWER_KEY.md) is separate so exercises can be attempted first.
 
-## Phase 3 — Multiplayer
+## Project README lifecycle
 
-Learn networking independently before combining it with the game:
+An unfinished project's detailed roadmap lives in its individual `docs/project-N-...` file and is linked above. When the project is implemented and verified:
 
-- [ ] [Project 8: LAN Echo](docs/PHASE_3_4.md#project-8--lan-echo-udp-fundamentals) — UDP sockets, serialization, datagram behavior.
-- [ ] [Project 9: Two-Player Tag](docs/PHASE_3_4.md#project-9--two-player-tag-host-authoritative-synchronization) — host-authoritative simulation and snapshot interpolation.
-- [ ] [Project 10: Hotspot Discovery](docs/PHASE_3_4.md#project-10--hotspot-discovery-lan-host-discovery) — LAN beacons, expiry, platform permissions, discovery alternatives.
+1. Move the complete project-specific roadmap into that project's folder as `README.md`.
+2. Update this roadmap's project link to point to the project-folder README and mark the implementation complete.
+3. Remove the old `docs/project-N-...` roadmap so there is only one canonical project guide.
 
-These networking lessons target native desktop and mobile builds. Raw UDP through dart:io is not available to Flutter Web.
-
----
-
-## Phase 4 — The Full Game
-
-- [ ] [Project 11: Mini Shooter Prototype](docs/PHASE_3_4.md#project-11--mini-shooter-prototype-capstone) — assemble combat, inventory, maps, lobby, and LAN multiplayer.
-
-See [Phase 3–4 detailed tasks, math checks, technical guidance, and entry/exit criteria](docs/PHASE_3_4.md).
-
----
-
-## Master resource list
-
-### Mathematics
-
-- [Khan Academy lesson map and project checkpoints](docs/MATHEMATICS.md)
-- [Worked mathematics answer key](docs/MATH_ANSWER_KEY.md)
-
-### Flutter and Flame
-
-- [Flutter documentation](https://docs.flutter.dev/)
-- [Google Codelab: Introduction to Flame with Flutter](https://codelabs.developers.google.com/codelabs/flutter-flame-brick-breaker)
-- [Official Flame documentation](https://docs.flame-engine.org/latest/)
-- [Flame package and stable versions](https://pub.dev/packages/flame)
-- [flame_tiled package and stable versions](https://pub.dev/packages/flame_tiled)
-- [Tiled map editor](https://www.mapeditor.org/)
-
-### Networking and platform behavior
-
-- [Dart RawDatagramSocket API](https://api.dart.dev/dart-io/RawDatagramSocket-class.html)
-- [Android local-network permission](https://developer.android.com/privacy-and-security/local-network-permission)
-- [Apple local-network privacy](https://developer.apple.com/documentation/bundleresources/information-property-list/nslocalnetworkusagedescription)
-- [Apple multicast networking entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.networking.multicast)
-
-### Keeping this roadmap current
-
-Use [Technical baseline and current references](docs/TECHNICAL_BASELINE.md) for the dated package, API, networking, and platform notes. The CI workflow currently follows Flutter's stable channel; check the current stable release before changing SDK constraints.
-
-**Learning principle:** When stuck, isolate the concept and inspect the official documentation for the version resolved by this repository. Avoid copying old snippets without checking whether the API or platform requirements have changed.
+Completed projects keep their detailed README beside their source code. Their implementation status and mathematics readiness are tracked separately.
