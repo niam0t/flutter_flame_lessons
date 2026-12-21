@@ -56,3 +56,6 @@ app.*.map.json
 # platform specific bindings
 **/android
 **/linux
+
+# Godot editor and imported asset cache
+**/.godot/

@@ -2,6 +2,10 @@
 
 Learn 2D game development by building small Flutter + Flame projects in order. The path starts with a manual game loop, introduces Flame, then builds toward a LAN multiplayer shooter.
 
+## Godot track
+
+The parallel [Godot roadmap](godot/README.md) covers the same gradual learning path using Godot's native architecture. It is maintained separately from the Flutter Pub workspace and builds toward a host-authoritative LAN twin-stick shooter.
+
 ## Phase 0 — Foundation
 
 **Goal:** Understand how a game loop updates and draws objects before using a game engine.
