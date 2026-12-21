@@ -2,8 +2,7 @@
 
 Learn 2D game development by building small Flutter + Flame projects in order. The path starts with a manual game loop, introduces Flame, then builds toward a LAN multiplayer shooter.
 
-- [Game mathematics track](docs/MATHEMATICS.md) — Khan Academy topics and project checkpoints.
-- [Math answer key](docs/MATH_ANSWER_KEY.md) — worked solutions; attempt the problems first.
+- [Shared game mathematics foundations](docs/MATHEMATICS.md) — common topic references and conventions; each project README contains its own exercises and worked solutions.
 - [Technical baseline](docs/TECHNICAL_BASELINE.md) — dated package, API, and platform notes.
 
 ## Phase 0 — Foundation
@@ -45,7 +44,7 @@ Learn 2D game development by building small Flutter + Flame projects in order. T
 
 ## Mathematics
 
-Mathematics is part of each project, not a separate prerequisite course. Use the [Khan Academy topic map and project checkpoints](docs/MATHEMATICS.md) before or alongside each project. Solve the checkpoint problems, explain the reasoning, then verify the result in the game. The [answer key](docs/MATH_ANSWER_KEY.md) is separate so exercises can be attempted first.
+Mathematics is learned alongside each project, not in a separate project-by-project checklist. Every project README contains the relevant learning topics and Khan Academy references, checkpoint exercises, expandable worked solutions, and practical verification steps. Use the [shared mathematics foundations](docs/MATHEMATICS.md) only for common references and conventions.
 
 ## Project README lifecycle
 
