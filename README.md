@@ -1,121 +1,42 @@
-# 🗺️ The Gradual Roadmap (Project by Project)
+# The Gradual Roadmap
 
-## Phase 0 — Foundation (No Flame yet)
+Learn 2D game development by building small Flutter + Flame projects in order. The path starts with a manual game loop, introduces Flame, then builds toward a LAN multiplayer shooter.
 
-* [X] [**Project 0: “Hello, Game Loop” (Pure Flutter)**](hello_game_loop/README.md)
+See the [project workflow guide](docs/PROJECT_WORKFLOW.md) for how to start, develop, and complete a project.
 
----
+## Phase 0 — Foundation
 
-## Phase 1 — Flame Fundamentals (One Concept Per Project)
+**Goal:** Understand how a game loop updates and draws objects before using a game engine.
 
-* [X] [Project 1: “Meteor Shower” (Components & Randomness)](meteor_shower/README.md)
-* [X] [Project 2: “Brick Breaker” (Collision & Input)](brick_breaker/README.md)
-* [x] [Project 3: “Top-Down Walker” (Camera & Zoom)](top_down_walker/README.md)
+- [x] [Project 0: Hello, Game Loop](hello_game_loop/README.md) — Move and draw objects using elapsed time; understand frame-rate-independent movement.
 
----
+## Phase 1 — Flame fundamentals
 
-## Phase 2 — Core Game Mechanics (Shooter Primitives)
+**Goal:** Learn Flame components, lifecycle, collisions, input, cameras, and coordinate spaces through small standalone games.
 
-### **Project 4: “Twin-Stick Target Practice” (Two-Finger Controls & Shooting)**
+- [x] [Project 1: Meteor Shower](meteor_shower/README.md) — Create and remove components, spawn objects randomly, and update movement.
+- [x] [Project 2: Brick Breaker](brick_breaker/README.md) — Handle player input, detect collisions, and implement simple collision responses.
+- [x] [Project 3: Top-Down Walker](top_down_walker/README.md) — Build a world, follow a player with a camera, and control zoom.
 
-* **Objective:** Implement independent movement and aiming.
-* **Tasks:**
-  * [ ] Use a `JoystickComponent` (from `flame_joystick` package) for movement.
-  * [ ] Use `onPanUpdate` on the *right side* of the screen to aim (rotate the player toward the touch point).
-  * [ ] Spawn bullets (small components) from the player's position in the aim direction when a "Fire" button is held.
-  * [ ] Add targets that disappear when hit by bullets.
-* **Hint:** How do you convert a touch position (screen coordinates) to a world direction? (Hint: `camera.globalToLocal`).
-* **Resource:** Flame `flame_joystick` package docs.
+## Phase 2 — Core game mechanics
 
-### **Project 5: “Weapon & Inventory Manager” (State & Data)**
+**Goal:** Build the movement, combat, inventory, and level systems needed by the top-down shooter.
 
-* **Objective:** Manage two weapon slots and ammo.
-* **Tasks:**
-  * [ ] Create a `WeaponData` class (damage, fire rate, ammo capacity).
-  * [ ] Give the player two `WeaponData` slots. A button toggles the active slot.
-  * [ ] Shooting consumes ammo from the active weapon. When ammo is 0, the weapon cannot fire.
-  * [ ] Add a pickup that refills ammo or swaps a weapon.
-* **Hint:** Where should the weapon state live—on the player component, or in a separate "inventory" class? How does the UI read this state?
-* **Resource:** Flame docs: *Game Loop & State* (how to structure game data).
+- [ ] [Project 4: Twin-Stick Target Practice](docs/project-4.md) — Move and aim independently; fire projectiles and hit targets.
+- [ ] [Project 5: Weapon and Inventory Manager](docs/project-5.md) — Manage weapon slots, ammunition, cooldowns, reloads, and pickups.
+- [ ] [Project 6: Bomb and Melee](docs/project-6.md) — Implement an arcing timed bomb, area damage, and short-range attacks.
+- [ ] [Project 7: Three Maps](docs/project-7.md) — Load and switch between three Tiled arenas with spawn points and camera bounds.
 
-### **Project 6: “Bomb & Melee” (Different Attack Types)**
+## Phase 3 — Multiplayer foundations
 
-* **Objective:** Implement projectile and instant-hit attacks.
-* **Tasks:**
+**Goal:** Understand UDP, host-authoritative state, synchronization, and LAN host discovery before combining networking with the game.
 
-* [ ] **Bomb:** Spawn a bomb component that arcs (simple physics) and creates an explosion (an area collision) after a timer.
-* [ ] **Melee:** On button press, check for enemies within a short radius using `HasCollisionDetection` or a simple distance check.
-* [ ] Both attacks consume separate "bomb" and "melee" counters.
+- [ ] [Project 8: LAN Echo](docs/project-8.md) — Exchange versioned UDP datagrams between two native instances.
+- [ ] [Project 9: Two-Player Tag](docs/project-9.md) — Synchronize a small game using host-authoritative simulation and snapshot interpolation.
+- [ ] [Project 10: Hotspot Discovery](docs/project-10.md) — Discover available hosts on a local network and handle unavailable or restricted networks.
 
-* **Hint:** How can you use `TimerComponent` for the bomb fuse? For melee, is it easier to use a circle hitbox that is only active for a few frames?
-* **Resource:** Flame docs: *Effects & Timers*.
+## Phase 4 — Capstone
 
-### **Project 7: “Three Maps” (Tiled Integration)**
+**Goal:** Combine the previous projects into one playable LAN multiplayer shooter.
 
-* **Objective:** Load and switch between levels.
-* **Tasks:**
-  * [ ] Install `flame_tiled`. Create a simple map in the Tiled editor (platforms/obstacles).
-  * [ ] Load it with `TiledComponent.load()`.
-  * [ ] Use object layers from Tiled to define spawn points for players and pickups.
-  * [ ] Add a way to switch between 3 different `.tmx` files.
-* **Hint:** How do you make the camera respect the map boundaries? What is a `Boundary` component?
-* **Resource:** Flame docs: *Tiled*.
-
----
-
-## Phase 3 — Multiplayer (The Hard Part)
-
-### **Project 8: “LAN Echo” (UDP Basics)**
-
-* **Objective:** Send and receive raw data between two instances on your machine.
-* **Tasks:**
-  * [ ] Create a simple Flutter app (no game) that sends a UDP packet to `127.0.0.1` on a fixed port.
-  * [ ] Listen on that port and print the received message.
-  * [ ] Send a serialized object (e.g., a `Map` encoded as JSON bytes) instead of a string.
-* **Hint:** What is the difference between `RawDatagramSocket.bind` and `connect`? Why must you listen for `RawSocketEvent.read`?
-* **Resource:** Dart `RawDatagramSocket` API docs.
-
-### **Project 9: “Two-Player Tag” (Host-Client Sync)**
-
-* **Objective:** Sync one player's position to another device.
-* **Tasks:**
-  * [ ] One instance is the **Host** (binds and listens). The other is the **Client** (sends its input to the host's IP).
-  * [ ] The host simulates both players. It sends back the authoritative positions 20 times per second.
-  * [ ] The client renders its own player *immediately* (for responsiveness) but renders the remote player using the received positions (with interpolation).
-* **Hint:** Why does the client need to interpolate? What happens if you just snap to the received position? (Look up "snapshot interpolation").
-* **Resource:** ENet Dart package (designed for Flame multiplayer). Also, the `mopong` GitHub repo shows a minimal 2-device UDP/ZeroConf example.
-
-### **Project 10: “Hotspot Discovery” (Finding the Host)**
-
-* **Objective:** Automatically find a host on a local network without typing IPs.
-* **Tasks:**
-  * [ ] Host broadcasts a "beacon" UDP packet to `255.255.255.255` every second.
-  * [ ] Client listens on that port and shows a list of discovered hosts.
-  * [ ] Connect to the selected host.
-* **Hint:** What are the Android/iOS permissions needed for local network access? (Android: `INTERNET`, `ACCESS_NETWORK_STATE`, `CHANGE_WIFI_MULTICAST_STATE`; iOS: `NSLocalNetworkUsageDescription`). Remember: neither OS lets you *enable* the hotspot programmatically.
-* **Resource:** `nearby_connections` package (as a fallback that works over Bluetooth/Wi-Fi without a hotspot).
-
----
-
-## Phase 4 — The Full Game
-
-### **Project 11: “Mini Shooter Prototype” (Assembly)**
-
-* **Objective:** Combine everything into a single loop.
-* **Tasks:**
-  * [ ] Integrate the two-finger controls, weapons, bombs, melee, and inventory from Phase 2.
-  * [ ] Add the host-authoritative netcode from Phase 3.
-  * [ ] Use Tiled maps for the 3 arenas.
-  * [ ] Add a health bar (Flutter overlay widget listening to game state) and a lobby screen.
-* **Hint:** Don't try to sync *everything* at 60Hz. Sync only **inputs** from clients to host, and **snapshots** (positions, health, ammo) from host to clients. Use a `FixedTimeStep` in the host's game loop for consistency.
-
----
-
-## 📚 Master Resource List
-
-* **Google Codelab:** *Introduction to Flame with Flutter* (Covers GameWidget, game loop, components, collisions, effects, and state management).
-* **Official Flame Docs:** `docs.flame-engine.org` (Camera, Collision, Tiled, Effects).
-* **Book:** *Flame Game Development* (A project-based book with examples like Meteor Shower and Jump Between Tiles—use it for inspiration, not copy-paste).
-* **Multiplayer:** `enet` package, `mopong` repo, and the DEV article on real-time multiplayer with Flame.
-
-**One final hint:** When you get stuck, don't look for a full solution. Instead, search for the *specific* API name (e.g., `camera.zoomTo`, `HasCollisionDetection`, `RawDatagramSocket`). The official docs and the Flame examples folder on GitHub are your best debugging companions.
+- [ ] [Project 11: Mini Shooter Prototype](docs/project-11.md) — Assemble movement, combat, inventory, maps, lobby, and host-authoritative multiplayer.
