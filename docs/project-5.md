@@ -60,4 +60,4 @@ Weapons can be switched, fired, depleted, reloaded, and replenished without inco
 
 **Project navigation**
 
-[← Previous project](project-4.md) · [Home: roadmap](../README.md) · [Next project →](project-6.md)
+[← Previous](project-4.md) · [Home](../README.md) · [Next →](project-6.md)
