@@ -54,4 +54,4 @@ An unfinished project's detailed roadmap lives in its individual `docs/project-N
 2. Update this roadmap's project link to point to the project-folder README and mark the implementation complete.
 3. Remove the old `docs/project-N.md` roadmap so there is only one canonical project guide.
 
-Completed projects keep their detailed README beside their source code. Their implementation status and mathematics readiness are tracked separately.
+Completed projects keep their detailed README beside their source code. Implementation status and mathematics readiness use separate checkboxes within the relevant task lists.
