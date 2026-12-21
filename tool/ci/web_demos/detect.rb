@@ -3,6 +3,7 @@ require "json"
 require "open3"
 require "tmpdir"
 require_relative "manifest"
+require_relative "build_inputs"
 
 module WebDemoDetection
   module_function
@@ -73,20 +74,10 @@ module WebDemoDetection
       changed = git!("diff", "--no-renames", "--name-only", "-z", base_sha, source_sha).split("\0").reject(&:empty?)
     end
 
-    root_resolution_changed = changed.any? { |path| %w[pubspec.yaml pubspec.lock].include?(path) }
-    root = YAML.safe_load_file("pubspec.yaml", aliases: false) || {}
-    workspace_patterns = root.fetch("workspace", [])
-    workspace_area_changed = workspace_patterns.any? do |pattern|
-      prefix = pattern.split(/[?*\[{]/, 2).first.to_s.sub(%r{/+\z}, "")
-      prefix = "." if prefix.empty?
-      changed.any? { |path| prefix == "." || path == prefix || path.start_with?("#{prefix}/") }
-    end
+    web_workspace_paths = workspaces.map { |workspace| workspace.fetch(:path) }
+    rebuild_required = force_all || WebDemoBuildInputs.rebuild_required?(changed, web_workspace_paths)
+    builds = rebuild_required ? workspaces : []
 
-    builds = if force_all || root_resolution_changed || workspace_area_changed
-      workspaces
-    else
-      []
-    end
     has_builds = !builds.empty?
     should_deploy = has_builds || (!!previous_manifest && old_demos.sort != current_demos)
 

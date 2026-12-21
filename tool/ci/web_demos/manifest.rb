@@ -36,16 +36,20 @@ module WebDemoManifest
     File.write(path, JSON.pretty_generate(manifest) + "\n")
   end
 
-  def discover(root = Dir.pwd)
+  def workspace_paths(root = Dir.pwd)
     config = YAML.safe_load_file(File.join(root, "pubspec.yaml"), aliases: false) || {}
     patterns = config.fetch("workspace", [])
     unless patterns.is_a?(Array) && patterns.all? { |pattern| pattern.is_a?(String) }
       raise ArgumentError, "Root pubspec.yaml workspace must be an array of path patterns"
     end
     paths = Dir.chdir(root) { patterns.flat_map { |pattern| Dir.glob(pattern) } }
-    workspaces = paths.uniq.sort.select do |path|
+    paths.uniq.sort.select do |path|
       File.directory?(File.join(root, path)) && File.file?(File.join(root, path, "pubspec.yaml"))
     end
+  end
+
+  def discover(root = Dir.pwd)
+    workspaces = workspace_paths(root)
     eligible = workspaces.select { |path| File.file?(File.join(root, path, "web", "index.html")) }
     collisions = eligible.group_by { |path| File.basename(path) }.select { |_name, matches| matches.length > 1 }
     unless collisions.empty?

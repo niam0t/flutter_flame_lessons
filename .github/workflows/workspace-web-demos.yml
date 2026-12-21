@@ -33,11 +33,13 @@ jobs:
       - name: Validate deployment scripts
         run: |
           ruby -c tool/ci/web_demos/manifest.rb
+          ruby -c tool/ci/web_demos/build_inputs.rb
           ruby -c tool/ci/web_demos/detect.rb
           ruby -c tool/ci/web_demos/reconcile.rb
           bash -n tool/ci/web_demos/build.sh
           bash -n tool/ci/web_demos/deploy.sh
           ruby tests/ci/web_demos/test_manifest.rb
+          ruby tests/ci/web_demos/test_build_inputs.rb
 
       - name: Detect deployment plan
         id: detect
