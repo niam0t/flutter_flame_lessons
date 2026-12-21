@@ -53,3 +53,10 @@ All three maps load and unload cleanly; spawns and collision geometry are in the
 - [ ] Project 7: three maps load, transition, and enforce their bounds.
 - [ ] All mathematics checkpoints 4.1–7.3 are solved and explained.
 - [ ] The learner can connect each mathematical model to the implementation and describe its assumptions.
+
+
+---
+
+**Project navigation**
+
+[← Previous project](project-6-bomb-and-melee.md) · [Home: roadmap](../README.md) · [Next project →](project-8-lan-echo.md)
