@@ -50,4 +50,4 @@
 
 **Project navigation**
 
-← Previous project: none · [Home: roadmap](../README.md) · [Next project →](../meteor_shower/README.md)
+[← Previous](../README.md) · [Home](../README.md) · [Next →](../meteor_shower/README.md)
