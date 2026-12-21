@@ -6,8 +6,6 @@
 
 ### Learn first
 
-- Mathematics: rates, vectors, weighted averages, and timestamp-based interpolation.
-- Read the Project 9 section in [MATHEMATICS.md](MATHEMATICS.md).
 - Revisit the Dart datagram APIs from Project 8.
 - Read about [snapshot interpolation](https://gafferongames.com/post/snapshot_interpolation/) as a conceptual reference; treat it as an explanation, not a ready-made implementation.
 
@@ -36,13 +34,31 @@ Flame's update callback receives elapsed delta time; it is not a fixed-step API 
 
 A 60 Hz simulation and 20 Hz snapshot stream is a useful initial experiment: it gives three simulation steps per snapshot interval. Measure the effect on bandwidth, responsiveness, and jitter instead of treating these rates as mandatory production settings.
 
-### Math and understanding checklist
+### Project mathematics
 
-- [ ] Solve checkpoint 9.1 and explain interpolation as a weighted average between two snapshots.
-- [ ] Solve checkpoint 9.2 and calculate how many rendered frames occur per snapshot interval under the stated rates.
-- [ ] Solve checkpoint 9.3 and explain why arrival times vary even when the sender uses a regular interval.
+#### Learn these topics
+
+- [Vectors and spaces](https://www.khanacademy.org/math/physics/vectors): subtracting positions and interpolating vector coordinates.
+- [Pre-algebra — ratios and rates](https://www.khanacademy.org/math/pre-algebra/pre-algebra-ratios-rates): converting snapshot frequency into an interval.
+- [Algebra basics — graphing lines and slope](https://www.khanacademy.org/math/algebra-basics/core-algebra-graphing-lines-slope): understanding a weighted average between two values.
+- Use the shared [mathematics foundations](MATHEMATICS.md) for units and interpolation conventions.
+
+#### Checkpoint exercises
+
+- [ ] **9.1 — Snapshot interpolation:** Interpolate at alpha = 0.25 between A = (100, 40) and B = (140, 60), using A + (B - A) × alpha.
+- [ ] **9.2 — Snapshot cadence:** A host sends 20 snapshots per second and the client renders at 60 frames per second. Approximately how many rendered frames occur per snapshot interval?
+- [ ] **9.3 — Packet timing:** Calculate the interval between snapshots at 20 snapshots per second. Explain why a client should not assume every interval will arrive exactly on time.
 - [ ] Demonstrate that an old or out-of-order snapshot cannot move a remote player backward to an earlier state.
 - [ ] Explain the difference between authoritative simulation and smooth remote rendering.
+
+<details>
+<summary>Worked solutions — expand after attempting the exercises</summary>
+
+- **9.1:** A + (B - A) × 0.25 = (100, 40) + (40, 20) × 0.25 = (100, 40) + (10, 5) = **(110, 45)**.
+- **9.2:** Snapshot interval = 1/20 second. At 60 FPS, 60/20 = **3 rendered frames per snapshot interval**.
+- **9.3:** Interval = 1/20 second = **0.05 seconds (50 ms)**. Network scheduling, queueing, packet loss, and jitter make arrival times variable even when the sender uses a regular interval.
+
+</details>
 
 ### Exit criteria
 
