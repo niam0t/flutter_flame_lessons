@@ -24,24 +24,24 @@ Learn 2D game development by building small Flutter + Flame projects in order. T
 
 **Goal:** Build the movement, combat, inventory, and level systems needed by the top-down shooter.
 
-- [ ] [Project 4: Twin-Stick Target Practice](project-4-twin-stick-target-practice.md) — Move and aim independently; fire projectiles and hit targets.
-- [ ] [Project 5: Weapon and Inventory Manager](project-5-weapon-and-inventory-manager.md) — Manage weapon slots, ammunition, cooldowns, reloads, and pickups.
-- [ ] [Project 6: Bomb and Melee](project-6-bomb-and-melee.md) — Implement an arcing timed bomb, area damage, and short-range attacks.
-- [ ] [Project 7: Three Maps](project-7-three-maps.md) — Load and switch between three Tiled arenas with spawn points and camera bounds.
+- [ ] [Project 4: Twin-Stick Target Practice](docs/project-4-twin-stick-target-practice.md) — Move and aim independently; fire projectiles and hit targets.
+- [ ] [Project 5: Weapon and Inventory Manager](docs/project-5-weapon-and-inventory-manager.md) — Manage weapon slots, ammunition, cooldowns, reloads, and pickups.
+- [ ] [Project 6: Bomb and Melee](docs/project-6-bomb-and-melee.md) — Implement an arcing timed bomb, area damage, and short-range attacks.
+- [ ] [Project 7: Three Maps](docs/project-7-three-maps.md) — Load and switch between three Tiled arenas with spawn points and camera bounds.
 
 ## Phase 3 — Multiplayer foundations
 
 **Goal:** Understand UDP, host-authoritative state, synchronization, and LAN host discovery before combining networking with the game.
 
-- [ ] [Project 8: LAN Echo](project-8-lan-echo.md) — Exchange versioned UDP datagrams between two native instances.
-- [ ] [Project 9: Two-Player Tag](project-9-two-player-tag.md) — Synchronize a small game using host-authoritative simulation and snapshot interpolation.
-- [ ] [Project 10: Hotspot Discovery](project-10-hotspot-discovery.md) — Discover available hosts on a local network and handle unavailable or restricted networks.
+- [ ] [Project 8: LAN Echo](docs/project-8-lan-echo.md) — Exchange versioned UDP datagrams between two native instances.
+- [ ] [Project 9: Two-Player Tag](docs/project-9-two-player-tag.md) — Synchronize a small game using host-authoritative simulation and snapshot interpolation.
+- [ ] [Project 10: Hotspot Discovery](docs/project-10-hotspot-discovery.md) — Discover available hosts on a local network and handle unavailable or restricted networks.
 
 ## Phase 4 — Capstone
 
 **Goal:** Combine the previous projects into one playable LAN multiplayer shooter.
 
-- [ ] [Project 11: Mini Shooter Prototype](project-11-mini-shooter-prototype.md) — Assemble movement, combat, inventory, maps, lobby, and host-authoritative multiplayer.
+- [ ] [Project 11: Mini Shooter Prototype](docs/project-11-mini-shooter-prototype.md) — Assemble movement, combat, inventory, maps, lobby, and host-authoritative multiplayer.
 
 ## Mathematics
 
