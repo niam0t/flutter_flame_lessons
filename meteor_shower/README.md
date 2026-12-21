@@ -49,4 +49,4 @@
 
 **Project navigation**
 
-[← Previous project](../hello_game_loop/README.md) · [Home: roadmap](../README.md) · [Next project →](../brick_breaker/README.md)
+[← Previous](../hello_game_loop/README.md) · [Home](../README.md) · [Next →](../brick_breaker/README.md)
