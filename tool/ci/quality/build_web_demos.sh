@@ -6,15 +6,33 @@ repository_name="${1:?Usage: build_web_demos.sh REPOSITORY_NAME}"
 repo_root="$(git rev-parse --show-toplevel)"
 cd "$repo_root"
 
-workspace_rows="$(ruby -Itool/ci/web_demos -rmanifest -e '
-  WebDemoManifest.discover.each do |workspace|
-    puts "#{workspace.fetch(:path)}\t#{workspace.fetch(:name)}"
-  end
-')"
+workspace_rows="$(MATRIX_JSON="${MATRIX_JSON:-}" python - <<'PY'
+import json
+import os
+
+from tool.ci.web_demos.manifest import discover
+
+available = {item["path"]: item for item in discover()}
+matrix_json = os.environ.get("MATRIX_JSON")
+if matrix_json:
+    selected = json.loads(matrix_json).get("include", [])
+    rows = []
+    for item in selected:
+        path = item["path"]
+        if path not in available or available[path]["name"] != item["name"]:
+            raise ValueError(f"Invalid web demo selected for build: {item}")
+        rows.append(available[path])
+else:
+    rows = list(available.values())
+
+for workspace in rows:
+    print(f'{workspace["path"]}\t{workspace["name"]}')
+PY
+)"
 
 if [[ -z "$workspace_rows" ]]; then
-  echo "::error::No eligible web demos were discovered from the root pubspec.yaml."
-  exit 1
+  echo "No web demos selected for building."
+  exit 0
 fi
 
 while IFS=$'\t' read -r workspace_path demo_name; do
