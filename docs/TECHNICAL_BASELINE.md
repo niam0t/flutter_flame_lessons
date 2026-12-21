@@ -17,7 +17,7 @@ The root workspace currently declares Dart SDK constraint ^3.13.5. The Flame les
 | Package/API | Baseline checked 2026-12-22 | Roadmap guidance |
 |---|---|---|
 | flame | 1.38.2 is the current stable line; 2.0.0-dev.2 is a prerelease | Teach against the stable 1.x API used by this repository. Evaluate Flame 2 only in a separate migration experiment. |
-| flame_tiled | 3.1.2 is the current stable line; 4.0.0-dev.2 is a prerelease | Add it only for Project 7. Check its SDK and Flame constraints before selecting a version. |
+| flame_tiled | 3.1.2 is the current stable line; 4.0.0 development prereleases are available | Add it only for Project 7. Check its SDK and Flame constraints before selecting a version. |
 | JoystickComponent | Built into Flame | Do not add a separate flame_joystick dependency for JoystickComponent. |
 | TiledComponent.load | Documented flame_tiled map-loading API | Use the current package documentation and match the map tile size and asset path. |
 
@@ -83,7 +83,7 @@ These requirements can change with OS releases, target SDKs, and app capabilitie
 
 - Android 17 / API level 37 introduces the runtime ACCESS_LOCAL_NETWORK permission for apps targeting API 37 or higher.
 - Apps targeting API 36 or lower currently retain implicit local-network access through INTERNET.
-- Android 16 provides an opt-in compatibility path to test local-network restrictions before the newer target-SDK requirement applies.
+- Android 16 had an opt-in compatibility path to test local-network restrictions, but current Android 17 enforcement guidance marks the earlier opt-in configuration as deprecated. Test the target-SDK 37 permission flow directly.
 - Do not assume INTERNET, ACCESS_NETWORK_STATE, or CHANGE_WIFI_MULTICAST_STATE alone describes the complete current permission model for all target SDKs.
 
 Official reference: [Android local network permission](https://developer.android.com/privacy-and-security/local-network-permission) and [Android 16 behavior changes](https://developer.android.com/about/versions/16/behavior-changes-16).
