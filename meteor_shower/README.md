@@ -26,3 +26,9 @@ The implementation above remains marked complete. These additional mathematics c
 - [ ] Run multiple spawn trials and compare the observed counts with the expected count. Explain why one run is not guaranteed to match the expectation.
 
 Do not mark these boxes complete merely because the original game implementation is complete.
+
+---
+
+**Project navigation**
+
+[← Previous project](../hello_game_loop/README.md) · [Home: roadmap](../README.md) · [Next project →](../brick_breaker/README.md)
