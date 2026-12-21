@@ -23,3 +23,9 @@ The implementation above remains marked complete. These additional mathematics c
 - [ ] Explain the difference between detecting an overlap and implementing a collision response. Flame reports collision events; game code decides how the ball changes velocity or how a brick is removed.
 
 Do not mark these boxes complete merely because the original game implementation is complete.
+
+---
+
+**Project navigation**
+
+[← Previous project](../meteor_shower/README.md) · [Home: roadmap](../README.md) · [Next project →](../top_down_walker/README.md)
