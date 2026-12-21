@@ -52,7 +52,7 @@ Keep these concepts distinct:
 - Fixed simulation step: a deliberately chosen constant interval, if the game requires it. It needs an explicit accumulator/step policy; it is not a Flame class named FixedTimeStep.
 - Network send interval: how often inputs or state snapshots are sent. It is independent from render refresh and simulation frequency.
 
-Do not make the learning project more complex than necessary. Projects 0–6 can use Flame's ordinary update(delta) flow. Introduce an accumulator only in Project 9/11 when the learner has a clear reason to compare fixed-step simulation with variable frame updates.
+Keep the implementation as simple as the learning objective allows. Use Flame's ordinary update(delta) flow when variable elapsed-time updates are sufficient. Introduce an explicit accumulator only when the game requires a deterministic fixed simulation interval, and document the chosen step and catch-up policy.
 
 ## UDP and LAN networking
 
