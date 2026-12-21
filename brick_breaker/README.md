@@ -11,3 +11,15 @@
 * **Resource:** Flame docs: *Collision Detection*.
 
 ![Demo preview](assets/screen_record.gif)
+
+
+## Mathematics readiness
+
+The implementation above remains marked complete. These additional mathematics checks are a separate learning requirement. Read the [Project 2 checkpoints](../docs/MATHEMATICS.md#project-2--brick-breaker) and attempt them before consulting the [worked answer key](../docs/MATH_ANSWER_KEY.md).
+
+- [ ] Solve checkpoint 2.1 and calculate the magnitude of the ball's velocity vector.
+- [ ] Solve checkpoint 2.2; identify which velocity component reverses after a horizontal-surface bounce in screen coordinates.
+- [ ] Solve checkpoint 2.3 and explain why two circular hitboxes touch when their center distance equals the sum of their radii.
+- [ ] Explain the difference between detecting an overlap and implementing a collision response. Flame reports collision events; game code decides how the ball changes velocity or how a brick is removed.
+
+Do not mark these boxes complete merely because the original game implementation is complete.
