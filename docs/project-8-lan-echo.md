@@ -6,8 +6,6 @@
 
 ### Learn first
 
-- Mathematics: rates, intervals, data sizes, and unit conversions.
-- Read the Project 8 section in [MATHEMATICS.md](MATHEMATICS.md).
 - Dart: [RawDatagramSocket](https://api.dart.dev/dart-io/RawDatagramSocket-class.html), [RawDatagramSocket.bind](https://api.dart.dev/dart-io/RawDatagramSocket/bind.html), [RawDatagramSocket.send](https://api.dart.dev/dart-io/RawDatagramSocket/send.html), and [RawDatagramSocket.receive](https://api.dart.dev/dart-io/RawDatagramSocket/receive.html).
 
 ### Tasks
@@ -27,13 +25,31 @@ RawDatagramSocket has bind, send, receive, and broadcast-related APIs; it does n
 
 UDP datagrams may be lost, duplicated, delayed, or arrive out of order. Your protocol must not assume reliable delivery or ordered delivery.
 
-### Math and understanding checklist
+### Project mathematics
 
-- [ ] Solve checkpoint 8.1 and distinguish payload throughput from total network traffic.
-- [ ] Solve checkpoint 8.2 and convert messages per second into an interval in milliseconds.
-- [ ] Solve checkpoint 8.3 and explain why UTF-8 character count is not generally equal to byte count; the exercise uses ASCII characters so the count is equal.
+#### Learn these topics
+
+- [Pre-algebra — ratios and rates](https://www.khanacademy.org/math/pre-algebra/pre-algebra-ratios-rates): unit rates, data per second, and converting rates to intervals.
+- [Algebra basics — graphing lines and slope](https://www.khanacademy.org/math/algebra-basics/core-algebra-graphing-lines-slope): variables and simple rate calculations.
+- Review UTF-8 byte length as a data-representation concept; a character is not always one byte.
+- Use the shared [mathematics foundations](MATHEMATICS.md) for dimensional analysis and units.
+
+#### Checkpoint exercises
+
+- [ ] **8.1 — Packet rate:** A 48-byte payload is sent 20 times per second. Calculate the payload bytes generated per second, excluding packet and transport overhead.
+- [ ] **8.2 — Send interval:** Calculate the time interval corresponding to 20 sends per second. Give the answer in seconds and milliseconds.
+- [ ] **8.3 — UTF-8 data size:** A UTF-8 message contains 40 ASCII characters. How many bytes does its text payload occupy before adding a protocol header?
+- [ ] Explain why payload throughput is different from total network traffic and why UTF-8 character count is not generally equal to byte count.
 - [ ] Explain why a successful local send call is not an acknowledgement from the remote peer.
-- [ ] Demonstrate how the receiver handles multiple readable datagrams without assuming one event always means one packet.
+
+<details>
+<summary>Worked solutions — expand after attempting the exercises</summary>
+
+- **8.1:** Payload throughput = 48 bytes × 20 sends/second = **960 payload bytes per second**, excluding headers and other overhead.
+- **8.2:** Interval = 1/20 second = **0.05 seconds**, or **50 milliseconds**.
+- **8.3:** Each ASCII character occupies one byte in UTF-8, so 40 ASCII characters use **40 bytes**. This does not generalize to all Unicode characters.
+
+</details>
 
 ### Exit criteria
 
