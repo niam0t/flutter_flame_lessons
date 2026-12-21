@@ -48,13 +48,10 @@ jobs:
         run: ruby tool/ci/web_demos/detect.rb
 
   build:
-    name: Build ${{ matrix.name }} (WebAssembly)
+    name: Build workspace web demos (WebAssembly)
     needs: detect
     if: needs.detect.outputs.has_builds == 'true'
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJson(needs.detect.outputs.matrix) }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -65,13 +62,35 @@ jobs:
           cache: true
       - name: Resolve workspace dependencies
         run: flutter pub get
-      - name: Build demo
-        run: bash tool/ci/web_demos/build.sh "${{ matrix.path }}" "${{ matrix.name }}" "${{ github.event.repository.name }}"
-      - name: Upload built demo
+      - name: Build selected demos
+        env:
+          MATRIX_JSON: ${{ needs.detect.outputs.matrix }}
+          REPOSITORY_NAME: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          artifact_root="$RUNNER_TEMP/workspace-sites"
+          mkdir -p "$artifact_root"
+
+          while IFS=$'\t' read -r workspace name; do
+            [[ -n "$workspace" && -n "$name" ]] || continue
+            echo "::group::Build $name (WebAssembly)"
+            bash tool/ci/web_demos/build.sh "$workspace" "$name" "$REPOSITORY_NAME"
+            mkdir -p "$artifact_root/site-$name"
+            cp -a "$workspace/build/web/." "$artifact_root/site-$name/"
+            echo "::endgroup::"
+          done < <(
+            ruby -rjson -e '
+              JSON.parse(ENV.fetch("MATRIX_JSON")).fetch("include").each do |item|
+                puts "#{item.fetch("path")}\t#{item.fetch("name")}"
+              end
+            '
+          )
+
+      - name: Upload built demos
         uses: actions/upload-artifact@v4
         with:
-          name: site-${{ matrix.name }}
-          path: ${{ matrix.path }}/build/web/
+          name: workspace-sites
+          path: ${{ runner.temp }}/workspace-sites/
           if-no-files-found: error
           retention-days: 7
 
@@ -98,9 +117,8 @@ jobs:
         if: needs.detect.outputs.has_builds == 'true'
         uses: actions/download-artifact@v4
         with:
-          pattern: site-*
+          name: workspace-sites
           path: ${{ runner.temp }}/workspace-sites
-          merge-multiple: false
       - name: Reconcile and publish
         env:
           MATRIX_JSON: ${{ needs.detect.outputs.matrix }}
