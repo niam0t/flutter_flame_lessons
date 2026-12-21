@@ -6,8 +6,6 @@
 
 ### Learn first
 
-- Mathematics: coordinate systems, tile-to-world conversion, dimensions, and bounds.
-- Read the Project 7 section in [MATHEMATICS.md](MATHEMATICS.md).
 - Flame: [Camera and viewport](https://docs.flame-engine.org/latest/flame/camera.html), [Collision detection](https://docs.flame-engine.org/latest/flame/collision_detection.html), and [flame_tiled package documentation](https://pub.dev/packages/flame_tiled).
 
 ### Tasks
@@ -23,13 +21,33 @@
 - [ ] Keep persistent match/player state separate from map-specific nodes.
 - [ ] Test each map's dimensions, valid spawn positions, obstacle collision, and transition cleanup.
 
-### Math and understanding checklist
+### Project mathematics
 
-- [ ] Solve checkpoint 7.1: convert a world position to a tile coordinate.
-- [ ] Solve checkpoint 7.2: calculate the world dimensions from tile count and tile size.
-- [ ] Solve checkpoint 7.3: state the valid world-coordinate bounds and distinguish world edges from pixel indices.
+#### Learn these topics
+
+- [Basic geometry — coordinate plane](https://www.khanacademy.org/math/basic-geo/basic-geo-coord-plane): points, axes, and coordinate pairs.
+- [Geometry — circles and measurement](https://www.khanacademy.org/math/geometry-home/circles): measurement and dimensions.
+- [Pre-algebra — ratios and rates](https://www.khanacademy.org/math/pre-algebra/pre-algebra-ratios-rates): consistent units and scale.
+- Use the shared [mathematics foundations](MATHEMATICS.md) for the distinction between world and screen coordinates.
+
+#### Checkpoint exercises
+
+Assume the map origin is at the top-left and each square tile is 32 pixels wide and high.
+
+- [ ] **7.1 — Tile coordinates:** Convert pixel position (160, 96) to tile coordinates, assuming the position refers to a tile corner.
+- [ ] **7.2 — Map dimensions:** A map is 40 tiles wide. Calculate its world width.
+- [ ] **7.3 — Spawn bounds:** A rectangular map is 1,280 by 640 pixels. State the valid X and Y world-coordinate ranges when map edges are inclusive.
 - [ ] Explain the difference between tile coordinates, world coordinates, and camera/screen coordinates.
-- [ ] Verify that spawn markers remain correct after changing maps and camera position.
+- [ ] Verify that spawn markers remain correct after changing maps and moving the camera.
+
+<details>
+<summary>Worked solutions — expand after attempting the exercises</summary>
+
+- **7.1:** Tile coordinate = (160/32, 96/32) = **(5, 3)**.
+- **7.2:** World width = 40 × 32 = **1,280 pixels**.
+- **7.3:** Inclusive world-coordinate bounds are X = **0 to 1,280** and Y = **0 to 640**. For a pixel-indexed texture, the final pixel index is one less than the dimension; world boundaries and pixel indices are different concepts.
+
+</details>
 
 ### Exit criteria
 
@@ -42,17 +60,13 @@ All three maps load and unload cleanly; spawns and collision geometry are in the
 ### Entry checklist
 
 - [ ] Projects 0–3 implementation exercises are complete.
-- [ ] The relevant Project 0–3 mathematics checkpoints have been attempted.
-- [ ] The learner can explain delta time, position differences, vector magnitude, normalization, and camera/world coordinates.
+- [ ] The learner can explain elapsed time, position differences, vector magnitude, normalization, and camera/world coordinates.
 
 ### Exit checklist
 
-- [ ] Project 4: independent movement, aiming, bullet spawning, and target hits work.
-- [ ] Project 5: weapon slots, ammo, cooldown, reload, and pickups work with tests.
-- [ ] Project 6: bomb trajectory, fuse, area damage, and melee work with tests.
-- [ ] Project 7: three maps load, transition, and enforce their bounds.
-- [ ] All mathematics checkpoints 4.1–7.3 are solved and explained.
-- [ ] The learner can connect each mathematical model to the implementation and describe its assumptions.
+- [ ] Projects 4–7 implementation exit criteria are met.
+- [ ] Each project's mathematics exercises have been completed and verified in that project's own README.
+- [ ] The learner can connect the mathematical models to the implementations and describe their assumptions.
 
 
 ---
