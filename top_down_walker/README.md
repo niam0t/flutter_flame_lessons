@@ -43,4 +43,4 @@
 
 **Project navigation**
 
-[← Previous project](../brick_breaker/README.md) · [Home: roadmap](../README.md) · [Next project →](../docs/project-4-twin-stick-target-practice.md)
+[← Previous project](../brick_breaker/README.md) · [Home: roadmap](../README.md) · [Next project →](../docs/project-4.md)
