@@ -4,9 +4,13 @@ set -euo pipefail
 repo_root="$(git rev-parse --show-toplevel)"
 cd "$repo_root"
 
-workspaces="$(ruby -Itool/ci/web_demos -rmanifest -e '
-  WebDemoManifest.discover.each { |workspace| puts workspace.fetch(:path) }
-')"
+workspaces="$(python - <<'PY'
+from tool.ci.web_demos.manifest import discover
+
+for workspace in discover():
+    print(workspace["path"])
+PY
+)"
 
 if [[ -z "$workspaces" ]]; then
   echo "::error::No web workspaces were discovered from the root pubspec.yaml."

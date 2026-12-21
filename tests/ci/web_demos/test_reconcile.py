@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tool.ci.web_demos import manifest, reconcile
+from tool.ci.web_demos import detect, manifest, reconcile
 
 
 SHA = "b" * 40
@@ -22,6 +22,10 @@ class WebDemoReconcileTest(unittest.TestCase):
         }
         with patch.dict(os.environ, environment, clear=False):
             reconcile.run()
+
+    def test_deployment_modules_support_package_imports(self):
+        self.assertTrue(callable(detect.run))
+        self.assertTrue(callable(reconcile.run))
 
     def test_stages_build_and_writes_manifest(self):
         with tempfile.TemporaryDirectory() as temporary:

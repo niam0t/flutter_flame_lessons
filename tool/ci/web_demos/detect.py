@@ -6,8 +6,12 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from build_inputs import rebuild_required
-import manifest as deployment_manifest
+try:
+    from . import manifest as deployment_manifest
+    from .build_inputs import rebuild_required
+except ImportError:  # Direct execution: python tool/ci/web_demos/detect.py
+    import manifest as deployment_manifest
+    from build_inputs import rebuild_required
 
 
 def git(*args: str) -> str:
@@ -25,7 +29,7 @@ def git_success(*args: str) -> bool:
 def write_output(values: dict[str, str]) -> None:
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
         for key, value in values.items():
-            output.write(f"{key}={value}\n")
+            output.write(f"{key}={value}\\n")
 
 
 def run() -> None:
@@ -41,7 +45,7 @@ def run() -> None:
         manifest_path = Path(temporary) / "previous-manifest.json"
         remote_line = git("ls-remote", "--heads", "origin", "refs/heads/gh-pages")
         if remote_line:
-            remote_sha = remote_line.split("\t", 1)[0]
+            remote_sha = remote_line.split("\\t", 1)[0]
             git("fetch", "--no-tags", "--depth=1", "--update-shallow", "origin",
                 "+refs/heads/gh-pages:refs/remotes/origin/gh-pages")
             fetched_sha = git("rev-parse", "refs/remotes/origin/gh-pages").strip()
@@ -80,7 +84,7 @@ def run() -> None:
             changed = [
                 path for path in git(
                     "diff", "--no-renames", "--name-only", "-z", base_sha, source_sha
-                ).split("\0") if path
+                ).split("\\0") if path
             ]
 
         web_workspace_paths = [item["path"] for item in workspaces]

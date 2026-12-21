@@ -8,8 +8,8 @@ import yaml
 
 FILENAME = ".workspace-demos.json"
 SCHEMA_VERSION = 1
-NAME_PATTERN = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]*\Z")
-SHA_PATTERN = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z")
+NAME_PATTERN = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]*\\Z")
+SHA_PATTERN = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\\Z")
 
 
 def validate_demo_names(names: list[str]) -> list[str]:
@@ -31,6 +31,8 @@ def load(path: str | Path) -> dict | None:
         manifest = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as error:
         raise ValueError(f"Invalid deployment manifest JSON: {error}") from error
+    if not isinstance(manifest, dict):
+        raise ValueError("Deployment manifest must be a JSON object")
     if manifest.get("schema_version") != SCHEMA_VERSION:
         raise ValueError("Unsupported deployment manifest schema")
     source_sha = manifest.get("source_sha")
@@ -51,27 +53,26 @@ def write(path: str | Path, *, source_sha: str, demos: list[str]) -> None:
         "source_sha": source_sha,
         "demos": sorted(validate_demo_names(demos)),
     }
-    Path(path).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    Path(path).write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
 
 
 def workspace_paths(root: str | Path = ".") -> list[str]:
-    root = Path(root)
+    root = Path(root).resolve()
     config = yaml.safe_load((root / "pubspec.yaml").read_text(encoding="utf-8")) or {}
     patterns = config.get("workspace", [])
     if not isinstance(patterns, list) or any(not isinstance(item, str) for item in patterns):
         raise ValueError("Root pubspec.yaml workspace must be an array of path patterns")
 
-    paths = sorted({
-        path.as_posix()
+    return sorted({
+        path.relative_to(root).as_posix()
         for pattern in patterns
         for path in root.glob(pattern)
         if path.is_dir() and (path / "pubspec.yaml").is_file()
     })
-    return paths
 
 
 def discover(root: str | Path = ".") -> list[dict[str, str]]:
-    root = Path(root)
+    root = Path(root).resolve()
     eligible = [
         path for path in workspace_paths(root)
         if (root / path / "web" / "index.html").is_file()

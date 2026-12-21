@@ -6,11 +6,13 @@ repository_name="${1:?Usage: build_web_demos.sh REPOSITORY_NAME}"
 repo_root="$(git rev-parse --show-toplevel)"
 cd "$repo_root"
 
-workspace_rows="$(ruby -Itool/ci/web_demos -rmanifest -e '
-  WebDemoManifest.discover.each do |workspace|
-    puts "#{workspace.fetch(:path)}\t#{workspace.fetch(:name)}"
-  end
-')"
+workspace_rows="$(python - <<'PY'
+from tool.ci.web_demos.manifest import discover
+
+for workspace in discover():
+    print(f'{workspace["path"]}\t{workspace["name"]}')
+PY
+)"
 
 if [[ -z "$workspace_rows" ]]; then
   echo "::error::No eligible web demos were discovered from the root pubspec.yaml."
