@@ -8,8 +8,8 @@ import yaml
 
 FILENAME = ".workspace-demos.json"
 SCHEMA_VERSION = 1
-NAME_PATTERN = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]*\\Z")
-SHA_PATTERN = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\\Z")
+NAME_PATTERN = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]*\Z")
+SHA_PATTERN = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z")
 
 
 def validate_demo_names(names: list[str]) -> list[str]:
@@ -53,7 +53,7 @@ def write(path: str | Path, *, source_sha: str, demos: list[str]) -> None:
         "source_sha": source_sha,
         "demos": sorted(validate_demo_names(demos)),
     }
-    Path(path).write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+    Path(path).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
 def workspace_paths(root: str | Path = ".") -> list[str]:

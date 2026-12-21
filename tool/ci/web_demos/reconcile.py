@@ -5,9 +5,9 @@ import os
 import shutil
 from pathlib import Path
 
-try:
+if __package__:
     from . import manifest as deployment_manifest
-except ImportError:  # Direct execution: python tool/ci/web_demos/reconcile.py
+else:
     import manifest as deployment_manifest
 
 
