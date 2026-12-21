@@ -60,4 +60,4 @@ All three maps load and unload cleanly; spawns and collision geometry are in the
 
 **Project navigation**
 
-[← Previous project](project-6.md) · [Home: roadmap](../README.md) · [Next project →](project-8.md)
+[← Previous](project-6.md) · [Home](../README.md) · [Next →](project-8.md)
