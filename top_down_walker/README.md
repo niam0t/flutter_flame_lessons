@@ -13,14 +13,32 @@
 ![Demo preview](assets/screen_record.gif)
 
 
-## Mathematics readiness
+## Project mathematics
 
-The implementation above remains marked complete. These additional mathematics checks are a separate learning requirement. Read the [Project 3 checkpoints](../docs/MATHEMATICS.md#project-3--top-down-walker) and attempt them before consulting the [worked answer key](../docs/MATH_ANSWER_KEY.md).
+The game implementation is complete; these exercises check the vector movement and camera-coordinate calculations used by this project.
 
-- [ ] Solve checkpoint 3.1 and calculate the pointer direction vector and its magnitude.
-- [ ] Solve checkpoint 3.2; normalize the direction and calculate velocity components at the requested speed.
-- [ ] Solve checkpoint 3.3 and explain how camera zoom changes the displayed offset from the camera center.
-- [ ] Explain why diagonal input must be normalized for constant-speed movement, and verify pointer/world coordinate conversion when the camera moves or zooms.
+### Learn these topics
+
+- [Basic geometry — coordinate plane](https://www.khanacademy.org/math/basic-geo/basic-geo-coord-plane): coordinate differences and points.
+- [Vectors and spaces](https://www.khanacademy.org/math/physics/vectors): vector subtraction, magnitude, and unit vectors.
+- Review camera and viewport conversion in [Flame's camera documentation](https://docs.flame-engine.org/latest/flame/camera.html).
+- Use the shared [mathematics foundations](../docs/MATHEMATICS.md) for coordinate conventions.
+
+### Checkpoint exercises
+
+- [ ] **3.1 — Direction and distance:** The player is at (100, 100) and the pointer is at (160, 180). Find the direction vector and its magnitude.
+- [ ] **3.2 — Normalize movement:** Normalize the vector from 3.1. If the player's movement speed is 200 pixels per second, what are the X and Y velocity components?
+- [ ] **3.3 — Zoom:** A world point is 50 pixels right and 25 pixels down from the camera center. Ignoring viewport offsets and rotation, where does that offset appear at zoom 2?
+- [ ] Explain why diagonal input must be normalized to prevent faster diagonal movement. Verify pointer/world coordinate conversion when the camera moves or zooms.
+
+<details>
+<summary>Worked solutions — expand after attempting the exercises</summary>
+
+- **3.1:** Direction = (160 - 100, 180 - 100) = **(60, 80)**. Magnitude = √(60² + 80²) = **100 units**.
+- **3.2:** Unit direction = (60/100, 80/100) = **(0.6, 0.8)**. At speed 200, velocity = **(120, 160) pixels per second**; its magnitude is 200 pixels per second.
+- **3.3:** At zoom 2, the relative offset is doubled: **(100, 50) screen pixels** from the camera center, under the stated assumptions.
+
+</details>
 
 Do not mark these boxes complete merely because the original game implementation is complete.
 
