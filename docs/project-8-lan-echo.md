@@ -40,3 +40,10 @@ UDP datagrams may be lost, duplicated, delayed, or arrive out of order. Your pro
 Two native instances can exchange and decode versioned UDP messages on loopback and then on a LAN. The learner can explain UDP's delivery limitations, socket addressing, and the difference between a datagram and a stream.
 
 ---
+
+
+---
+
+**Project navigation**
+
+[← Previous project](project-7-three-maps.md) · [Home: roadmap](../README.md) · [Next project →](project-9-two-player-tag.md)
