@@ -11,3 +11,15 @@
 * **Resource:** Flame docs: *Camera & Viewport*.
 
 ![Demo preview](assets/screen_record.gif)
+
+
+## Mathematics readiness
+
+The implementation above remains marked complete. These additional mathematics checks are a separate learning requirement. Read the [Project 3 checkpoints](../docs/MATHEMATICS.md#project-3--top-down-walker) and attempt them before consulting the [worked answer key](../docs/MATH_ANSWER_KEY.md).
+
+- [ ] Solve checkpoint 3.1 and calculate the pointer direction vector and its magnitude.
+- [ ] Solve checkpoint 3.2; normalize the direction and calculate velocity components at the requested speed.
+- [ ] Solve checkpoint 3.3 and explain how camera zoom changes the displayed offset from the camera center.
+- [ ] Explain why diagonal input must be normalized for constant-speed movement, and verify pointer/world coordinate conversion when the camera moves or zooms.
+
+Do not mark these boxes complete merely because the original game implementation is complete.
