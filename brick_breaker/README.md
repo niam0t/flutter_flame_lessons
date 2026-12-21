@@ -6,20 +6,40 @@
   * [x] Add `HasCollisionDetection` to your game class.
   * [x] Create a paddle that moves horizontally via `onDragUpdate` or `onPanUpdate`.
   * [x] create a ball that bounces off walls (check position in `update`).
+    * **Math concepts**
+      * [ ] Vector components, magnitude, and reflection — [Vectors and spaces](https://www.khanacademy.org/math/physics/vectors)
+        * **Problems**
+          * [ ] **2.1 — Vector magnitude:** A ball has velocity (3, 4) pixels per frame. What is its speed?
+          * <details>
+            <summary>Worked solution — expand after attempting</summary>
+
+            **2.1:** Magnitude = √(3² + 4²) = **5 pixels per frame**.
+            </details>
+          * [ ] **2.2 — Reflection:** In screen coordinates, a ball moving down-right has velocity (3, 4). What should its velocity become after an ideal bounce from a horizontal surface? What component changes?
+          * <details>
+            <summary>Worked solution — expand after attempting</summary>
+
+            **2.2:** Reverse the vertical component: (3, 4) becomes **(3, -4)**. The horizontal component stays the same. Positive Y points down the screen.
+            </details>
   * [x] Create bricks with `CollisionCallbacks`. When the ball hits a brick, remove the brick.
+    * **Math concepts**
+      * [ ] Circle radius and contact distance — [Geometry: circles](https://www.khanacademy.org/math/geometry-home/circles)
+        * **Problems**
+          * [ ] **2.3 — Collision distance:** Two circular hitboxes have radii 8 and 12. What is the maximum center-to-center distance at which they can touch?
+          * <details>
+            <summary>Worked solution — expand after attempting</summary>
+
+            The circles touch when center distance equals the sum of their radii: 8 + 12 = **20 units**.
+            </details>
 * **Hint:** What is the difference between `onCollisionStart` and `onCollision`? How do you stop the ball from passing through the paddle?
 * **Resource:** Flame docs: *Collision Detection*.
 
 ![Demo preview](assets/screen_record.gif)
 
 
-## Mathematics readiness
 
-The implementation above remains marked complete. These additional mathematics checks are a separate learning requirement. Read the [Project 2 checkpoints](../docs/MATHEMATICS.md#project-2--brick-breaker) and attempt them before consulting the [worked answer key](../docs/MATH_ANSWER_KEY.md).
+---
 
-- [ ] Solve checkpoint 2.1 and calculate the magnitude of the ball's velocity vector.
-- [ ] Solve checkpoint 2.2; identify which velocity component reverses after a horizontal-surface bounce in screen coordinates.
-- [ ] Solve checkpoint 2.3 and explain why two circular hitboxes touch when their center distance equals the sum of their radii.
-- [ ] Explain the difference between detecting an overlap and implementing a collision response. Flame reports collision events; game code decides how the ball changes velocity or how a brick is removed.
+**Project navigation**
 
-Do not mark these boxes complete merely because the original game implementation is complete.
+[← Previous project](../meteor_shower/README.md) · [Home: roadmap](../README.md) · [Next project →](../top_down_walker/README.md)
