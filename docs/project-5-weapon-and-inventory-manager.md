@@ -36,3 +36,10 @@
 Weapons can be switched, fired, depleted, reloaded, and replenished without inconsistent state. Tests cover boundary conditions, and the learner can explain the rate/cooldown conversion.
 
 ---
+
+
+---
+
+**Project navigation**
+
+[← Previous project](project-4-twin-stick-target-practice.md) · [Home: roadmap](../README.md) · [Next project →](project-6-bomb-and-melee.md)
