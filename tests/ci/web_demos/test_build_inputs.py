@@ -1,6 +1,6 @@
 import unittest
 
-from tool.ci.web_demos.build_inputs import rebuild_required
+from tool.ci.web_demos.build_inputs import affected_workspaces, rebuild_required
 
 WEB_DEMO_WORKSPACE_PATHS = ["brick_breaker", "meteor_shower", "future_project"]
 
@@ -54,6 +54,24 @@ class WebDemoBuildInputsTest(unittest.TestCase):
         ):
             with self.subTest(path=path):
                 self.assertFalse(rebuild_required([path], WEB_DEMO_WORKSPACE_PATHS))
+
+    def test_selects_only_the_affected_workspace(self):
+        self.assertEqual(
+            ["future_project"],
+            affected_workspaces(["future_project/lib/main.dart"], WEB_DEMO_WORKSPACE_PATHS),
+        )
+
+    def test_root_build_inputs_select_all_web_workspaces(self):
+        self.assertEqual(
+            sorted(WEB_DEMO_WORKSPACE_PATHS),
+            affected_workspaces(["config/global_theme.json"], WEB_DEMO_WORKSPACE_PATHS),
+        )
+
+    def test_non_build_changes_select_no_workspaces(self):
+        self.assertEqual(
+            [],
+            affected_workspaces(["README.md", "docs/project-42.md"], WEB_DEMO_WORKSPACE_PATHS),
+        )
 
     def test_mixed_changes(self):
         self.assertFalse(rebuild_required(

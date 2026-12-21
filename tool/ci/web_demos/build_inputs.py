@@ -1,4 +1,4 @@
-"""Rules for deciding whether workspace web demos need rebuilding."""
+"""Rules for deciding which workspace web demos need rebuilding."""
 
 WORKSPACE_BUILD_DIRECTORIES = ("lib", "assets", "web", "config")
 WORKSPACE_BUILD_FILES = (
@@ -25,12 +25,22 @@ def workspace_build_input(path: str, workspace_path: str) -> bool:
     )
 
 
-def rebuild_required(changed_paths: list[str], workspace_paths: list[str]) -> bool:
-    return any(
+def affected_workspaces(changed_paths: list[str], workspaces: list[str]) -> list[str]:
+    """Return only web workspaces affected by the changed paths."""
+    root_change = any(
         path in ROOT_BUILD_FILES
         or any(path == directory or path.startswith(f"{directory}/")
                for directory in ROOT_BUILD_DIRECTORIES)
         or path in SHARED_BUILD_FILES
-        or any(workspace_build_input(path, workspace) for workspace in workspace_paths)
         for path in changed_paths
     )
+    if root_change:
+        return sorted(workspaces)
+    return sorted(
+        workspace for workspace in workspaces
+        if any(workspace_build_input(path, workspace) for path in changed_paths)
+    )
+
+
+def rebuild_required(changed_paths: list[str], workspace_paths: list[str]) -> bool:
+    return bool(affected_workspaces(changed_paths, workspace_paths))
