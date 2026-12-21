@@ -2,6 +2,8 @@
 
 Learn 2D game development by building small Flutter + Flame projects in order. The path starts with a manual game loop, introduces Flame, then builds toward a LAN multiplayer shooter.
 
+See the [project workflow guide](docs/PROJECT_WORKFLOW.md) for how to start, develop, and complete a project.
+
 ## Phase 0 — Foundation
 
 **Goal:** Understand how a game loop updates and draws objects before using a game engine.
@@ -38,13 +40,3 @@ Learn 2D game development by building small Flutter + Flame projects in order. T
 **Goal:** Combine the previous projects into one playable LAN multiplayer shooter.
 
 - [ ] [Project 11: Mini Shooter Prototype](docs/project-11.md) — Assemble movement, combat, inventory, maps, lobby, and host-authoritative multiplayer.
-
-## Starting and completing a project
-
-Keep each unfinished project's starter roadmap at `docs/project-<n>.md` on `main` until work begins.
-
-1. Create a branch from `main`, scaffold the Flutter project, and move the roadmap into its project directory as `README.md`. Fix affected paths and Previous / Home / Next navigation, then update the root README link.
-2. Build, test, and document the project on that same branch, committing changes incrementally.
-3. Once the project and its README are complete and verified, open one PR into `main`. Do not open a roadmap-only PR when starting.
-
-The starter roadmap stays on `main` until the completion PR merges. That PR moves the project into its permanent directory and updates the root roadmap.
