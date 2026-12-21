@@ -43,4 +43,4 @@
 
 **Project navigation**
 
-[← Previous project](../brick_breaker/README.md) · [Home: roadmap](../README.md) · [Next project →](../docs/project-4.md)
+[← Previous](../brick_breaker/README.md) · [Home](../README.md) · [Next →](../docs/project-4.md)
