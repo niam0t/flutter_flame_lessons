@@ -25,3 +25,9 @@ The implementation above remains marked complete. These additional mathematics c
 - [ ] Measure motion over a known elapsed time at two frame rates and compare it with the calculation.
 
 Do not mark these boxes complete merely because the original game implementation is complete.
+
+---
+
+**Project navigation**
+
+← Previous project: none · [Home: roadmap](../README.md) · [Next project →](../meteor_shower/README.md)
