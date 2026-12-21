@@ -36,7 +36,7 @@ ARTIFACTS_DIR="$artifacts" \
 SOURCE_SHA="$SOURCE_SHA" \
 CURRENT_DEMOS_JSON="$CURRENT_DEMOS_JSON" \
 MATRIX_JSON="$MATRIX_JSON" \
-ruby tool/ci/web_demos/reconcile.rb
+python tool/ci/web_demos/reconcile.py
 
 git checkout --orphan gh-pages-new
 git rm -rf . >/dev/null 2>&1 || true

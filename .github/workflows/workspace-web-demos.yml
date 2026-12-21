@@ -30,16 +30,20 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deployment dependencies
+        run: python -m pip install -r requirements-ci.txt
+
       - name: Validate deployment scripts
         run: |
-          ruby -c tool/ci/web_demos/manifest.rb
-          ruby -c tool/ci/web_demos/build_inputs.rb
-          ruby -c tool/ci/web_demos/detect.rb
-          ruby -c tool/ci/web_demos/reconcile.rb
+          python -m py_compile tool/ci/web_demos/*.py
+          python -m unittest discover -s tests/ci/web_demos -p 'test_*.py'
           bash -n tool/ci/web_demos/build.sh
           bash -n tool/ci/web_demos/deploy.sh
-          ruby tests/ci/web_demos/test_manifest.rb
-          ruby tests/ci/web_demos/test_build_inputs.rb
 
       - name: Detect deployment plan
         id: detect
@@ -47,7 +51,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           SOURCE_SHA: ${{ github.sha }}
           GIT_REF: ${{ github.ref }}
-        run: ruby tool/ci/web_demos/detect.rb
+        run: python tool/ci/web_demos/detect.py
 
   build:
     name: Build workspace web demos (WebAssembly)
@@ -81,10 +85,10 @@ jobs:
             cp -a "$workspace/build/web/." "$artifact_root/site-$name/"
             echo "::endgroup::"
           done < <(
-            ruby -rjson -e '
-              JSON.parse(ENV.fetch("MATRIX_JSON")).fetch("include").each do |item|
-                puts "#{item.fetch("path")}\t#{item.fetch("name")}"
-              end
+            python -c '
+              import json, os
+              for item in json.loads(os.environ["MATRIX_JSON"])["include"]:
+                  print("{}\t{}".format(item["path"], item["name"]))
             '
           )
 
@@ -115,6 +119,12 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deployment dependencies
+        run: python -m pip install -r requirements-ci.txt
       - name: Download built demos
         if: needs.detect.outputs.has_builds == 'true'
         uses: actions/download-artifact@v4
