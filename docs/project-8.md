@@ -43,6 +43,7 @@
           Interval = 1/20 second = **0.05 seconds**, or **50 milliseconds**.
           </details>
 
+- [ ] Include a message type and protocol version in the serialized payload. Reject malformed or unsupported messages instead of assuming every datagram is valid.
 - [ ] Test two separate processes on the same machine, then test two devices on the same trusted LAN.
 - [ ] Record source address, source port, packet length, and decoded message for debugging. Do not log private or unnecessary user data.
 - [ ] Handle socket closure and errors cleanly.
