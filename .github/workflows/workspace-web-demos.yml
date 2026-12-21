@@ -71,7 +71,7 @@ jobs:
           artifact_root="$RUNNER_TEMP/workspace-sites"
           mkdir -p "$artifact_root"
 
-          while IFS=$'\\t' read -r workspace name; do
+          while IFS=$'\t' read -r workspace name; do
             [[ -n "$workspace" && -n "$name" ]] || continue
             echo "::group::Build $name (WebAssembly)"
             bash tool/ci/web_demos/build.sh "$workspace" "$name" "$REPOSITORY_NAME"
@@ -81,7 +81,7 @@ jobs:
           done < <(
             ruby -rjson -e '
               JSON.parse(ENV.fetch("MATRIX_JSON")).fetch("include").each do |item|
-                puts "#{item.fetch("path")}\\t#{item.fetch("name")}"
+                puts "#{item.fetch("path")}\t#{item.fetch("name")}"
               end
             '
           )
