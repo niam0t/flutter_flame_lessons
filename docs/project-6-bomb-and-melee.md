@@ -35,3 +35,10 @@
 The bomb follows the intended arc and detonates once; area damage is bounded by the configured radius and duration; melee hits only targets in range; and tests verify timer and hit behavior.
 
 ---
+
+
+---
+
+**Project navigation**
+
+[← Previous project](project-5-weapon-and-inventory-manager.md) · [Home: roadmap](../README.md) · [Next project →](project-7-three-maps.md)
