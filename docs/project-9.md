@@ -70,4 +70,4 @@ Two instances can play a simple tag game with host-authoritative movement and ti
 
 **Project navigation**
 
-[← Previous project](project-8.md) · [Home: roadmap](../README.md) · [Next project →](project-10.md)
+[← Previous](project-8.md) · [Home](../README.md) · [Next →](project-10.md)
