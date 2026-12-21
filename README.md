@@ -76,7 +76,7 @@ See [Phase 3–4 detailed tasks, math checks, technical guidance, and entry/exit
 ### Flutter and Flame
 
 - [Flutter documentation](https://docs.flutter.dev/)
-- [Google Codelab: Introduction to Flame with Flutter](https://codelabs.developers.google.com/codelabs/flutter-flame-game)
+- [Google Codelab: Introduction to Flame with Flutter](https://codelabs.developers.google.com/codelabs/flutter-flame-brick-breaker)
 - [Official Flame documentation](https://docs.flame-engine.org/latest/)
 - [Flame package and stable versions](https://pub.dev/packages/flame)
 - [flame_tiled package and stable versions](https://pub.dev/packages/flame_tiled)
