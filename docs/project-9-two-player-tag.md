@@ -49,3 +49,10 @@ A 60 Hz simulation and 20 Hz snapshot stream is a useful initial experiment: it 
 Two instances can play a simple tag game with host-authoritative movement and timestamped snapshots. Remote movement is interpolated, stale packets are rejected, and disconnects are handled. The learner can explain the three timing clocks.
 
 ---
+
+
+---
+
+**Project navigation**
+
+[← Previous project](project-8-lan-echo.md) · [Home: roadmap](../README.md) · [Next project →](project-10-hotspot-discovery.md)
