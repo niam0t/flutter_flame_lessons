@@ -124,7 +124,7 @@ Two instances can play a simple tag game with host-authoritative movement and ti
 
 ### Platform notes — re-check before shipping
 
-- **Android:** Android 17 / API level 37 introduces the runtime ACCESS_LOCAL_NETWORK permission for apps targeting API 37 or higher. Apps targeting API 36 or lower currently retain implicit access through INTERNET. Android 16 also provides an opt-in compatibility path for testing local-network restrictions. Check the target SDK and current platform behavior at release time.
+- **Android:** Android 17 / API level 37 introduces the runtime ACCESS_LOCAL_NETWORK permission for apps targeting API 37 or higher. Apps targeting API 36 or lower currently retain implicit access through INTERNET. Android 16 had an opt-in compatibility path for testing local-network restrictions, but the current Android 17 enforcement guidance marks the earlier opt-in configuration as deprecated. Test the target-SDK 37 permission flow directly and re-check platform behavior at release time.
 - **Apple platforms:** Apps using the local network need NSLocalNetworkUsageDescription. IP multicast and broadcast additionally require Apple's multicast networking entitlement; request approval where required. Bonjour service discovery also requires correct service declarations.
 - **nearby_connections:** The commonly referenced nearby_connections Flutter plugin is Android-focused; do not present it as a cross-platform fallback for iOS. Evaluate platform support and maintenance before selecting any discovery plugin.
 
