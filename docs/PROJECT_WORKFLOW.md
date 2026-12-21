@@ -18,24 +18,29 @@ flutter create --project-name project_a project_a
 **Branch map — before**
 
 ```text
-main
-└── ●  latest main commit
+main (HEAD)
+  |
+  ●  latest main commit
 ```
 
 **Branch map — after**
 
 ```text
-main
-└── ●  branch point
-    └── project_a  (current branch)
+       ┌── main
+●──────┤
+       └── project_a (HEAD)
 ```
+
+Both branches initially point to the same commit. New project commits will move only `project_a`.
 
 **Repository tree — before scaffolding**
 
 ```text
 .
 ├── docs/
-│   └── project-4.md
+│   ├── PROJECT_WORKFLOW.md
+│   ├── project-4.md
+│   └── ... (other starter roadmaps)
 ├── hello_game_loop/
 ├── meteor_shower/
 └── README.md
@@ -46,13 +51,16 @@ main
 ```text
 .
 ├── docs/
-│   └── project-4.md
+│   ├── PROJECT_WORKFLOW.md
+│   ├── project-4.md
+│   └── ... (other starter roadmaps)
 ├── hello_game_loop/
 ├── meteor_shower/
 ├── project_a/
 │   ├── lib/
 │   ├── test/
-│   └── pubspec.yaml
+│   ├── pubspec.yaml
+│   └── ... (generated platform files)
 └── README.md
 ```
 
@@ -71,7 +79,9 @@ git mv docs/project-4.md project_a/README.md
 ```text
 .
 ├── docs/
-│   └── project-4.md
+│   ├── PROJECT_WORKFLOW.md
+│   ├── project-4.md
+│   └── ... (other starter roadmaps)
 ├── project_a/
 │   ├── lib/
 │   ├── test/
@@ -84,6 +94,8 @@ git mv docs/project-4.md project_a/README.md
 ```text
 .
 ├── docs/
+│   ├── PROJECT_WORKFLOW.md
+│   └── ... (remaining starter roadmaps)
 ├── project_a/
 │   ├── README.md
 │   ├── lib/
@@ -98,7 +110,7 @@ Check the changes before continuing:
 
 ```sh
 git status --short
-git diff -- README.md project_a/README.md
+git diff HEAD -- README.md docs/project-4.md project_a/README.md
 ```
 
 The roadmap now lives with the app on this branch. The change to the root README is also part of this branch; `main` remains unchanged until the completion PR is merged.
@@ -108,17 +120,14 @@ The roadmap now lives with the app on this branch. The change to the root README
 Continue building the project on the same branch. Commit related changes incrementally, and run the checks relevant to the project. For a Flutter project, a basic example is:
 
 ```sh
-cd project_a
-flutter pub get
-flutter test
-cd ..
+(cd project_a && flutter pub get && flutter test)
 git diff --check
 ```
 
 Stage and commit the completed project and roadmap move. For example:
 
 ```sh
-git add -A
+git add -A README.md docs/project-4.md project_a/
 git commit -m "feat: implement project_a"
 git push -u origin project_a
 gh pr create --base main --head project_a --title "feat: add project_a"
@@ -127,18 +136,18 @@ gh pr create --base main --head project_a --title "feat: add project_a"
 **Branch map — before pushing**
 
 ```text
-main
-└── ●
-    └── project_a  (local commits)
+main / origin/main
+       |
+       ●──●──●  project_a (local HEAD)
 ```
 
 **Branch map — after pushing and opening the PR**
 
 ```text
-origin/main
-└── ●
-    └── project_a  (local and origin/project_a)
-        └── PR → main  (open; not merged)
+main / origin/main
+       |
+       ●──●──●  project_a = origin/project_a
+                 └── PR → main (open; not merged)
 ```
 
 Open one PR into `main` only after the implementation, tests, documentation, and project README exit criteria are complete and verified. Do not merge an unfinished project.
