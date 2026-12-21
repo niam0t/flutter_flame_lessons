@@ -6,8 +6,6 @@
 
 ### Learn first
 
-- Mathematics: vectors, subtraction of positions, vector magnitude, normalization, angles, and radians.
-- Read the Project 4 section in [MATHEMATICS.md](MATHEMATICS.md), including the coordinate-transform note.
 - Flame: [Inputs](https://docs.flame-engine.org/latest/flame/inputs/inputs.html), [Camera and viewport](https://docs.flame-engine.org/latest/flame/camera.html), and [PositionComponent](https://docs.flame-engine.org/latest/flame/components/position_component.html).
 
 ### Tasks
