@@ -65,4 +65,4 @@ Two devices on a supported LAN can discover and connect to a host. The implement
 
 **Project navigation**
 
-[← Previous project](project-9.md) · [Home: roadmap](../README.md) · [Next project →](project-11.md)
+[← Previous](project-9.md) · [Home](../README.md) · [Next →](project-11.md)
