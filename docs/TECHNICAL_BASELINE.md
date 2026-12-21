@@ -102,21 +102,9 @@ Official references:
 
 The nearby_connections package commonly referenced in Flutter examples is Android-focused. Do not present it as a cross-platform iOS fallback without verifying its current platform support and maintenance.
 
-## Mathematics baseline
+## Mathematics documentation
 
-The roadmap includes a required mathematics companion, [MATHEMATICS.md](MATHEMATICS.md), and a separate [MATH_ANSWER_KEY.md](MATH_ANSWER_KEY.md). Khan Academy references are chosen by topic rather than requiring completion of whole courses.
-
-The math sequence covers:
-
-- Unit rates and dimensional analysis for delta time, movement speed, fire rate, and network intervals.
-- Coordinates, distance, and geometry for camera/world transforms, collision radii, and map bounds.
-- Vectors and normalization for movement, aiming, and projectile velocity.
-- Trigonometry and radians for rotation and aiming.
-- Probability and expected value for random spawns and unreliable beacons.
-- Introductory kinematics for the bomb trajectory.
-- Weighted averages and interpolation for remote multiplayer snapshots.
-
-The math problems include assumptions and units. Learners should solve the problems before checking the answer key, then compare calculations with the implementation.
+[MATHEMATICS.md](MATHEMATICS.md) is the shared, project-agnostic reference for Khan Academy topic links and common mathematical conventions. Project-specific learning topics, exercises, worked solutions, and in-game verification belong in that project's own README. Do not add project checkpoints or answers to this technical baseline or the shared mathematics page.
 
 ## Review checklist for future updates
 
