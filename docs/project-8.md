@@ -1,4 +1,4 @@
-<!-- Status: planned. When completed, move this roadmap into the project's README.md and update the root README link. -->
+<!-- Status: planned. Keep this starter roadmap in docs/ on main until work begins. At project start, create a dedicated branch, scaffold the new Flutter project in its own directory, move this file there as README.md, and fix all relative references including root roadmap and Previous / Home / Next links. Continue implementation and commits on that same branch; open one PR into main only after the project and its README exit criteria are complete and verified. -->
 
 # Project 8 — LAN Echo (UDP fundamentals)
 
