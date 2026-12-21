@@ -2,8 +2,6 @@
 
 Learn 2D game development by building small Flutter + Flame projects in order. The path starts with a manual game loop, introduces Flame, then builds toward a LAN multiplayer shooter.
 
-- [Shared game mathematics foundations](docs/MATHEMATICS.md) — common topic references and conventions; each project README contains its own exercises and worked solutions.
-
 ## Phase 0 — Foundation
 
 **Goal:** Understand how a game loop updates and draws objects before using a game engine.
@@ -41,20 +39,12 @@ Learn 2D game development by building small Flutter + Flame projects in order. T
 
 - [ ] [Project 11: Mini Shooter Prototype](docs/project-11.md) — Assemble movement, combat, inventory, maps, lobby, and host-authoritative multiplayer.
 
-## Mathematics
-
-Mathematics is learned alongside each project, not in a separate project-by-project checklist. Every project's task list contains the relevant mathematics concept checklists and associated problem checklists; each task's worked solution is placed beside its problems. Use the [shared mathematics foundations](docs/MATHEMATICS.md) only for common references and conventions.
-
 ## Starting and completing a project
 
-Each unfinished project has one starter roadmap at `docs/project-<n>.md` on `main`. Keep it there until work on that project begins.
+Keep each unfinished project's starter roadmap at `docs/project-<n>.md` on `main` until work begins.
 
-When starting a project:
+1. Create a branch from `main`, scaffold the Flutter project, and move the roadmap into its project directory as `README.md`. Fix affected paths and Previous / Home / Next navigation, then update the root README link.
+2. Build, test, and document the project on that same branch, committing changes incrementally.
+3. Once the project and its README are complete and verified, open one PR into `main`. Do not open a roadmap-only PR when starting.
 
-1. Create a dedicated branch from the current `main` and scaffold the new Flutter project in its own project directory.
-2. Move `docs/project-<n>.md` into that project directory and rename it to `README.md`. The project README becomes the canonical roadmap and development guide for that branch.
-3. Fix every relative reference affected by the move: project assets, source paths, shared documentation links, and the Previous / Home / Next navigation. Update the root README's project link to the new project directory in the branch, and remove the old `docs/project-<n>.md` copy.
-4. Continue implementing the project on that same branch. Commit the scaffold, roadmap move, implementation, tests, and documentation changes incrementally; keep the project-specific work together in that branch.
-5. Once the project's implementation and README exit criteria are complete and verified, open one PR from that branch into `main`.
-
-Do not open a roadmap-only PR when beginning a project, and do not merge an unfinished project. Until the completion PR is merged, `main` keeps the project's starter roadmap under `docs/`. The completion PR moves the project into its permanent directory and updates the root roadmap in the same change.
+The starter roadmap stays on `main` until the completion PR merges. That PR moves the project into its permanent directory and updates the root roadmap.
