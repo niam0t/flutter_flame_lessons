@@ -59,4 +59,4 @@ The bomb follows the intended arc and detonates once; area damage is bounded by 
 
 **Project navigation**
 
-[← Previous project](project-5.md) · [Home: roadmap](../README.md) · [Next project →](project-7.md)
+[← Previous](project-5.md) · [Home](../README.md) · [Next →](project-7.md)
