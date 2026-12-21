@@ -2,8 +2,6 @@
 
 Learn 2D game development by building small Flutter + Flame projects in order. The path starts with a manual game loop, introduces Flame, then builds toward a LAN multiplayer shooter.
 
-See the [project workflow guide](docs/PROJECT_WORKFLOW.md) for how to start, develop, and complete a project.
-
 ## Phase 0 — Foundation
 
 **Goal:** Understand how a game loop updates and draws objects before using a game engine.
@@ -40,3 +38,7 @@ See the [project workflow guide](docs/PROJECT_WORKFLOW.md) for how to start, dev
 **Goal:** Combine the previous projects into one playable LAN multiplayer shooter.
 
 - [ ] [Project 11: Mini Shooter Prototype](docs/project-11.md) — Assemble movement, combat, inventory, maps, lobby, and host-authoritative multiplayer.
+
+## Links
+
+- [Project workflow guide](docs/PROJECT_WORKFLOW.md) — How to start, develop, and complete a project.
