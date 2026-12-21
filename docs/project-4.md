@@ -61,4 +61,4 @@ A player can move and aim independently; the bullet travels in the intended worl
 
 **Project navigation**
 
-[← Previous project](../top_down_walker/README.md) · [Home: roadmap](../README.md) · [Next project →](project-5.md)
+[← Previous](../top_down_walker/README.md) · [Home](../README.md) · [Next →](project-5.md)
