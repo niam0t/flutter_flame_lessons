@@ -44,3 +44,10 @@
 Two devices on a supported LAN can discover and connect to a host. The implementation handles stale beacons and unavailable networks, and platform permissions/entitlements are documented and tested on actual devices.
 
 ---
+
+
+---
+
+**Project navigation**
+
+[← Previous project](project-9-two-player-tag.md) · [Home: roadmap](../README.md) · [Next project →](project-11-mini-shooter-prototype.md)
