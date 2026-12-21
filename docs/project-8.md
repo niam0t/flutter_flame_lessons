@@ -23,6 +23,15 @@
 
           Each ASCII character occupies one byte in UTF-8, so 40 ASCII characters use **40 bytes**. This does not generalize to all Unicode characters.
           </details>
+  - **Math concepts**
+    - [ ] Data size and throughput — [Pre-algebra — ratios and rates](https://www.khanacademy.org/math/pre-algebra/pre-algebra-ratios-rates)
+      - **Problems**
+        - [ ] **8.1 — Packet rate:** A 48-byte payload is sent 20 times per second. Calculate the payload bytes generated per second, excluding packet and transport overhead.
+        - <details>
+          <summary>Worked solution — expand after attempting</summary>
+
+          Payload throughput = 48 bytes × 20 sends/second = **960 payload bytes per second**, excluding headers and other overhead.
+          </details>
 - [ ] Send messages at a configurable cadence (for example, 20 sends per second) and record the actual send timestamps.
   - **Math concepts**
     - [ ] Reciprocal rates: convert messages per second into seconds per message — [Pre-algebra — ratios and rates](https://www.khanacademy.org/math/pre-algebra/pre-algebra-ratios-rates).
@@ -33,16 +42,7 @@
 
           Interval = 1/20 second = **0.05 seconds**, or **50 milliseconds**.
           </details>
-- [ ] Include a message type and protocol version in the serialized payload. Reject malformed or unsupported messages instead of assuming every datagram is valid.
-  - **Math concepts**
-    - [ ] Data size and throughput — [Pre-algebra — ratios and rates](https://www.khanacademy.org/math/pre-algebra/pre-algebra-ratios-rates)
-      - **Problems**
-        - [ ] **8.1 — Packet rate:** A 48-byte payload is sent 20 times per second. Calculate the payload bytes generated per second, excluding packet and transport overhead.
-        - <details>
-          <summary>Worked solution — expand after attempting</summary>
 
-          Payload throughput = 48 bytes × 20 sends/second = **960 payload bytes per second**, excluding headers and other overhead.
-          </details>
 - [ ] Test two separate processes on the same machine, then test two devices on the same trusted LAN.
 - [ ] Record source address, source port, packet length, and decoded message for debugging. Do not log private or unnecessary user data.
 - [ ] Handle socket closure and errors cleanly.
