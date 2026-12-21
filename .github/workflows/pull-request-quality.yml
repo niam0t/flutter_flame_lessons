@@ -61,6 +61,12 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CI helper dependencies
+        run: python -m pip install -r requirements-ci.txt
       - name: Resolve workspace dependencies
         run: flutter pub get
       - name: Run tests in workspace packages
@@ -78,6 +84,12 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CI helper dependencies
+        run: python -m pip install -r requirements-ci.txt
       - name: Resolve workspace dependencies
         run: flutter pub get
       - name: Build every web demo
