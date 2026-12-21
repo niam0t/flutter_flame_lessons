@@ -56,3 +56,10 @@ A host and at least one client can complete a match on a LAN. All combat-critica
 - [ ] Checkpoints 8.1–11.4 are solved and explained.
 - [ ] The learner can explain packet loss, jitter, interpolation, platform permissions, and the three timing clocks.
 - [ ] Real-device test notes and known limitations are recorded.
+
+
+---
+
+**Project navigation**
+
+[← Previous project](project-10-hotspot-discovery.md) · [Home: roadmap](../README.md) · Next project: none →
