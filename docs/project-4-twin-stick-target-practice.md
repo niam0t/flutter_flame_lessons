@@ -24,18 +24,34 @@
 - [ ] Add targets with hit points or one-hit behavior. Ensure one bullet cannot repeatedly damage a target while an overlap persists.
 - [ ] Add a fire button/held-fire control with a clear input state; avoid spawning bullets directly on every render callback without rate limiting.
 
-### Math and understanding checklist
+### Project mathematics
 
-- [ ] Solve checkpoint 4.1: calculate the aim vector and magnitude from player to pointer.
-- [ ] Solve checkpoint 4.2: calculate the angle with atan2(y, x) and explain radians versus degrees and the screen-coordinate convention.
-- [ ] Solve checkpoint 4.3: normalize the aim vector and calculate the velocity at the requested speed.
-- [ ] Explain why a normalized direction is multiplied by speed only after normalization.
-- [ ] Demonstrate that aiming remains correct after the camera moves and zooms.
-- [ ] Explain the difference between local, world, and screen coordinates.
+#### Learn these topics
+
+- [Vectors and spaces](https://www.khanacademy.org/math/physics/vectors): subtracting positions, vector components, magnitude, and unit vectors.
+- [Trigonometry — right triangles](https://www.khanacademy.org/math/trigonometry/trigonometry-right-triangles) and [trigonometric functions](https://www.khanacademy.org/math/trigonometry/unit-circle-trig-func): radians, sine/cosine, and angles.
+- Use the shared [mathematics foundations](MATHEMATICS.md) for common units and coordinate conventions.
+
+#### Checkpoint exercises
+
+- [ ] **4.1 — Aim vector:** The player is at (200, 200), and the pointer's world position is (260, 280). Find the aim vector and its magnitude.
+- [ ] **4.2 — Angle:** Find the angle of that vector using atan2(y, x). Give the result in radians and approximately in degrees. State the X-right/Y-down screen-coordinate convention.
+- [ ] **4.3 — Projectile velocity:** Normalize the aim vector and multiply it by 250 pixels per second. Calculate the projectile's X and Y velocity components.
+- [ ] Explain why the aim direction must be normalized before multiplying it by the desired speed.
+- [ ] Demonstrate that aiming remains correct after the camera moves and zooms. Explain the difference between screen, world, and local coordinates.
+
+<details>
+<summary>Worked solutions — expand after attempting the exercises</summary>
+
+- **4.1:** Aim vector = (260 - 200, 280 - 200) = **(60, 80)**. Its magnitude is √(60² + 80²) = **100 units**.
+- **4.2:** atan2(80, 60) ≈ **0.9273 radians**, or **53.13°**. The result describes the vector in the X-right/Y-down coordinate system. A sprite may need a rotation offset to account for its native facing direction.
+- **4.3:** Unit vector = (60/100, 80/100) = **(0.6, 0.8)**. Multiplying by 250 gives velocity **(150, 200) pixels per second**.
+
+</details>
 
 ### Exit criteria
 
-A player can move and aim independently; the bullet travels in the intended world direction at a stable speed; targets are hit once per projectile; and the math checks above can be explained without the answer key.
+A player can move and aim independently; the bullet travels in the intended world direction at a stable speed; targets are hit once per projectile; and the exercises above can be solved and their assumptions explained.
 
 ---
 
