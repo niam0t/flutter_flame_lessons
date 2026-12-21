@@ -42,4 +42,4 @@
 
 **Project navigation**
 
-[← Previous project](../meteor_shower/README.md) · [Home: roadmap](../README.md) · [Next project →](../top_down_walker/README.md)
+[← Previous](../meteor_shower/README.md) · [Home](../README.md) · [Next →](../top_down_walker/README.md)
