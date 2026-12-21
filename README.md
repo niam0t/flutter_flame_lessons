@@ -3,7 +3,6 @@
 Learn 2D game development by building small Flutter + Flame projects in order. The path starts with a manual game loop, introduces Flame, then builds toward a LAN multiplayer shooter.
 
 - [Shared game mathematics foundations](docs/MATHEMATICS.md) — common topic references and conventions; each project README contains its own exercises and worked solutions.
-- [Technical baseline](docs/TECHNICAL_BASELINE.md) — dated package, API, and platform notes.
 
 ## Phase 0 — Foundation
 
