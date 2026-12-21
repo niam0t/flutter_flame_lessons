@@ -24,14 +24,35 @@
 - [ ] Profile on at least one lower-powered target device. Record frame pacing, memory, packet rate, average payload size, and observed problems.
 - [ ] Document known limitations. This capstone is a small LAN game, not a secure public matchmaking or internet-scale service.
 
-### Math and understanding checklist
+### Project mathematics
 
-- [ ] Solve checkpoint 11.1 and explain why a 60 Hz step is approximately 16.67 milliseconds.
-- [ ] Solve checkpoint 11.2 and distinguish simulation steps from snapshot sends.
-- [ ] Solve checkpoint 11.3 and calculate interpolation alpha from timestamps.
-- [ ] Solve checkpoint 11.4 and calculate the interpolated player position.
-- [ ] Explain why simulation rate, network rate, and render rate are independent.
-- [ ] Use measurements to justify the selected update and snapshot rates rather than copying them without evaluation.
+#### Learn these topics
+
+- Revisit [pre-algebra — ratios and rates](https://www.khanacademy.org/math/pre-algebra/pre-algebra-ratios-rates) for simulation and network intervals.
+- Revisit [vectors and spaces](https://www.khanacademy.org/math/physics/vectors) for movement and projectile directions.
+- Revisit [probability](https://www.khanacademy.org/math/probability) for unreliable network events and random outcomes.
+- Revisit [AP/College Physics 1 — kinematics](https://www.khanacademy.org/science/ap-college-physics-1) for the simplified projectile model.
+- Revisit [algebra basics — graphing lines and slope](https://www.khanacademy.org/math/algebra-basics/core-algebra-graphing-lines-slope) for interpolation as a weighted average.
+- Use the shared [mathematics foundations](MATHEMATICS.md) for consistent units and common conventions.
+
+#### Checkpoint exercises
+
+- [ ] **11.1 — Simulation interval:** Calculate the duration of one simulation step at 60 updates per second. Give the answer in seconds and milliseconds.
+- [ ] **11.2 — Snapshot cadence:** If the simulation runs at 60 steps per second and snapshots are sent at 20 per second, calculate how many simulation steps occur per snapshot interval.
+- [ ] **11.3 — Interpolation in time:** A previous snapshot is timestamped 10.00 seconds and the next is timestamped 10.05 seconds. Calculate interpolation alpha for render time 10.02 seconds.
+- [ ] **11.4 — Position interpolation:** Using the alpha from 11.3, interpolate between positions (10, 20) and (30, 40).
+- [ ] Explain why simulation rate, network-send rate, and render rate are independent clocks.
+- [ ] Use measurements to justify update and snapshot rates instead of copying example values without evaluation.
+
+<details>
+<summary>Worked solutions — expand after attempting the exercises</summary>
+
+- **11.1:** Step duration = 1/60 second = 0.016666… seconds ≈ **0.01667 seconds**, or **16.67 milliseconds**.
+- **11.2:** 60 simulation steps/second ÷ 20 snapshots/second = **3 simulation steps per snapshot interval**.
+- **11.3:** Alpha = (render time - previous time)/(next time - previous time) = (10.02 - 10.00)/(10.05 - 10.00) = 0.02/0.05 = **0.4**.
+- **11.4:** (10, 20) + ((30, 40) - (10, 20)) × 0.4 = (10, 20) + (8, 8) = **(18, 28)**.
+
+</details>
 
 ### Exit criteria
 
@@ -39,23 +60,19 @@ A host and at least one client can complete a match on a LAN. All combat-critica
 
 ---
 
-## Phases 3–4 completion checklist
+## Integration readiness
 
 ### Entry checklist
 
-- [ ] Phase 2 exit criteria are complete.
-- [ ] The learner can explain vector movement, weapon rates, hit radii, map coordinates, and the bomb's simplified kinematics.
-- [ ] Two local game instances can run independently.
+- [ ] Projects 0–10 implementation exit criteria are complete.
+- [ ] The learner can explain how the movement, combat, map, and networking systems fit together.
 
 ### Exit checklist
 
-- [ ] Project 8: versioned UDP datagrams are sent and received on loopback and LAN.
-- [ ] Project 9: host-authoritative simulation and snapshot interpolation work.
-- [ ] Project 10: LAN discovery works on documented supported platforms, with stale-host expiry and fallback connection.
-- [ ] Project 11: the full LAN shooter can complete a match.
-- [ ] Checkpoints 8.1–11.4 are solved and explained.
-- [ ] The learner can explain packet loss, jitter, interpolation, platform permissions, and the three timing clocks.
-- [ ] Real-device test notes and known limitations are recorded.
+- [ ] The host and at least one client can complete a match on a LAN.
+- [ ] Match-critical state is host-authoritative and remote movement remains readable under ordinary LAN jitter.
+- [ ] Disconnects are handled and the network protocol is documented.
+- [ ] The mathematics exercises in this Project 11 README have been completed and verified.
 
 
 ---
