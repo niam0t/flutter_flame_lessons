@@ -23,3 +23,9 @@ The implementation above remains marked complete. These additional mathematics c
 - [ ] Explain why diagonal input must be normalized for constant-speed movement, and verify pointer/world coordinate conversion when the camera moves or zooms.
 
 Do not mark these boxes complete merely because the original game implementation is complete.
+
+---
+
+**Project navigation**
+
+[← Previous project](../brick_breaker/README.md) · [Home: roadmap](../README.md) · [Next project →](../docs/project-4-twin-stick-target-practice.md)
