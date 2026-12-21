@@ -88,4 +88,4 @@ A host and at least one client can complete a match on a LAN. All combat-critica
 
 **Project navigation**
 
-[← Previous project](project-10.md) · [Home: roadmap](../README.md) · Next project: none →
+[← Previous](project-10.md) · [Home](../README.md) · Next →
