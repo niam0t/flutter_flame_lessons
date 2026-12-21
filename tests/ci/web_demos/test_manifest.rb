@@ -46,6 +46,7 @@ class WebDemoManifestTest < Minitest::Test
       end
       File.write(File.join(dir, "demo_one", "web", "index.html"), "<html/>")
 
+      assert_equal %w[demo_one demo_two], WebDemoManifest.workspace_paths(dir)
       assert_equal [{ name: "demo_one", path: "demo_one" }], WebDemoManifest.discover(dir)
     end
   end
