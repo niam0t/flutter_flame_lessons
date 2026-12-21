@@ -66,4 +66,4 @@ Two native instances can exchange and decode versioned UDP messages on loopback 
 
 **Project navigation**
 
-[← Previous project](project-7.md) · [Home: roadmap](../README.md) · [Next project →](project-9.md)
+[← Previous](project-7.md) · [Home](../README.md) · [Next →](project-9.md)
