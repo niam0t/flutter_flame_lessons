@@ -4,7 +4,7 @@
 * **Objective:** Handle collisions and simple input.
 * **Tasks:**
   * [x] Add `HasCollisionDetection` to your game class.
-  * [x] Create a paddle that moves horizontally via `onDragUpdate` or `onPanUpdate`.
+  * [x] Create a paddle component with `DragCallbacks` and move it with `onDragUpdate`.
   * [x] create a ball that bounces off walls (check position in `update`).
     * **Math concepts**
       * [ ] Vector components, magnitude, and reflection — [Vectors and spaces](https://www.khanacademy.org/math/physics/vectors)

@@ -22,7 +22,7 @@
 
             **3.2:** Unit vector = (0.6, 0.8). Velocity = 200 × (0.6, 0.8) = **(120, 160) pixels per second**.
             </details>
-  * [x] Add two UI buttons (Flutter `Overlay` widgets) to call `camera.viewfinder.zoomTo(...)` for zoom in/out.
+  * [x] Add two UI buttons (Flutter `Overlay` widgets) to change `camera.viewfinder.zoom` for zoom in/out.
     * **Math concepts**
       * [ ] Scale and coordinate offsets under camera zoom — [Coordinate plane](https://www.khanacademy.org/math/basic-geo/basic-geo-coord-plane)
         * **Problems**
