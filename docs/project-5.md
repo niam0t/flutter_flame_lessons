@@ -22,7 +22,7 @@
 
 * **Hint:** Keep weapon configuration separate from changing player state such as current ammo. A `Resource` is useful for shared weapon definitions.
 
-* **Resource:** Godot is not used here; see Flame [effects and timers](https://docs.flame-engine.org/latest/flame/other/effects.html) and Flutter [GameWidget overlays](https://docs.flame-engine.org/latest/flame/game_widget.html).
+* **Resource:** Flame docs: [Effects and timers](https://docs.flame-engine.org/latest/flame/other/effects.html) and [GameWidget overlays](https://docs.flame-engine.org/latest/flame/game_widget.html).
 
 ---
 

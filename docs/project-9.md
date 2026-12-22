@@ -30,7 +30,7 @@
 
 * **Hint:** Keep the host responsible for movement and game rules. Clients should send input, not tell the host where they ended up.
 
-* **Resource:** Godot networking is not used here; start with Dart [UDP sockets](https://api.dart.dev/dart-io/RawDatagramSocket-class.html) and Flame's [component system](https://docs.flame-engine.org/latest/flame/components.html).
+* **Resource:** Dart docs: [RawDatagramSocket](https://api.dart.dev/dart-io/RawDatagramSocket-class.html).
 
 ---
 

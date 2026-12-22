@@ -28,7 +28,7 @@
   * [ ] Add a melee hitbox that is active only during the attack.
   * [ ] Track bomb and melee charges and add cooldowns.
 
-* **Hint:** Keep the fuse timer separate from the bomb's movement. Use an `AreaComponent` or a suitable hitbox to detect targets in the explosion or melee range.
+* **Hint:** Keep the fuse timer separate from the bomb's movement. Use a circle hitbox and collision callbacks to detect targets in the explosion or melee range.
 
 * **Resource:** Flame docs: [Collision detection](https://docs.flame-engine.org/latest/flame/collision_detection.html) and [effects](https://docs.flame-engine.org/latest/flame/other/effects.html).
 
