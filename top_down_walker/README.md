@@ -33,7 +33,7 @@
             At zoom 2 the relative offset doubles: **(100, 50) screen pixels** from the camera center.
             </details>
 * **Hint:** What is the relationship between the `World` and the `CameraComponent`? Why doesn't the UI zoom with the world?
-* **Resource:** Flame docs: *Camera & Viewport*.
+* **Resource:** Flame docs: [CameraComponent](https://pub.dev/documentation/flame/latest/camera/CameraComponent-class.html) and [Viewfinder](https://pub.dev/documentation/flame/latest/camera/Viewfinder-class.html).
 
 ![Demo preview](assets/screen_record.gif)
 

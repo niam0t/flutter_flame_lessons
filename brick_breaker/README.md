@@ -32,7 +32,7 @@
             The circles touch when center distance equals the sum of their radii: 8 + 12 = **20 units**.
             </details>
 * **Hint:** What is the difference between `onCollisionStart` and `onCollision`? How do you stop the ball from passing through the paddle?
-* **Resource:** Flame docs: *Collision Detection*.
+* **Resource:** Flame docs: [Collision detection](https://docs.flame-engine.org/latest/flame/collision_detection.html) and [Drag events](https://docs.flame-engine.org/latest/flame/inputs/drag_events.html).
 
 ![Demo preview](assets/screen_record.gif)
 
